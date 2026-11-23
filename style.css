@@ -1,0 +1,7026 @@
+
+/* ==================================================
+   SCRAPBOOK STUDIO
+   Vintage Pastel Editorial Theme
+   ================================================== */
+
+/* =========================
+   1. DESIGN TOKENS
+   ========================= */
+
+:root {
+  --cream: #FFF9F1;
+  --cream-dark: #F5EDE2;
+  --paper: #FFFCF7;
+  --white: #FFFFFF;
+
+  --pink: #F6DDE4;
+  --pink-dark: #E9BAC7;
+  --sage: #C8D5BD;
+  --lavender: #DCD0EF;
+  --peach: #F8E7D5;
+
+  --rosewood: #A97870;
+  --rosewood-dark: #8C5E58;
+  --ink: #493D39;
+  --ink-soft: #786C67;
+  --muted: #A79B94;
+
+  --border: #E8DED4;
+  --shadow-sm: 0 4px 15px rgba(73, 61, 57, 0.06);
+  --shadow-md: 0 12px 35px rgba(73, 61, 57, 0.09);
+  --shadow-lg: 0 22px 60px rgba(73, 61, 57, 0.13);
+
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", Arial, sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+
+  --transition: 0.25s ease;
+
+  --header-height: 82px;
+}
+
+/* =========================
+   2. GLOBAL RESET
+   ========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+button svg,
+a svg {
+  width: 18px;
+  height: 18px;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--rosewood);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--pink-dark);
+  color: var(--ink);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.section-spacing {
+  padding: 115px 0;
+}
+
+.app-view {
+  min-height: 60vh;
+}
+
+.site-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.13;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+
+/* =========================
+   3. BUTTONS
+   ========================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition:
+    transform var(--transition),
+    background var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--rosewood);
+  color: white;
+  box-shadow: 0 5px 16px rgba(169, 120, 112, 0.18);
+}
+
+.btn-primary:hover {
+  background: var(--rosewood-dark);
+  box-shadow: 0 9px 22px rgba(169, 120, 112, 0.25);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn-outline:hover {
+  background: white;
+  border-color: var(--rosewood);
+}
+
+.btn-light {
+  background: var(--cream);
+  color: var(--rosewood-dark);
+}
+
+.btn-light:hover {
+  background: white;
+}
+
+.btn-danger {
+  background: #B75C5C;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #9D4444;
+}
+
+.btn-large {
+  min-height: 55px;
+  padding: 16px 25px;
+  font-size: 13px;
+}
+
+.btn-small {
+  min-height: 38px;
+  padding: 9px 14px;
+  font-size: 12px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ink);
+  transition: var(--transition);
+}
+
+.icon-button:hover {
+  background: var(--pink);
+}
+
+.icon-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================
+   4. TYPOGRAPHY
+   ========================= */
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+h2 em {
+  color: var(--rosewood);
+  font-weight: 400;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--rosewood);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.eyebrow-line {
+  width: 27px;
+  height: 1px;
+  background: var(--rosewood);
+}
+
+.section-heading {
+  max-width: 680px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.section-heading .eyebrow {
+  justify-content: center;
+}
+
+.section-heading h2 {
+  margin: 20px 0;
+  font-size: clamp(35px, 5vw, 57px);
+}
+
+.section-heading p {
+  max-width: 520px;
+  margin: auto;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* =========================
+   5. HEADER & NAVIGATION
+   ========================= */
+
+.site-header {
+  position: relative;
+  z-index: 100;
+  height: var(--header-height);
+  background: rgba(255, 249, 241, 0.96);
+  border-bottom: 1px solid rgba(232, 222, 212, 0.8);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  background: var(--pink);
+  color: var(--rosewood-dark);
+  transform: rotate(-8deg);
+}
+
+.brand-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.brand-accent {
+  color: var(--rosewood);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-link {
+  position: relative;
+  padding: 9px 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--rosewood-dark);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--rosewood);
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+/* =========================
+   11. FOOTER
+   ========================= */
+
+.site-footer {
+  padding: 45px 0;
+  background: #F3EAE0;
+  border-top: 1px solid var(--border);
+}
+
+.footer-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.footer-brand p {
+  max-width: 300px;
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-align: right;
+}
+
+/* =========================
+   12. LIBRARY PAGE
+   ========================= */
+
+.library-view {
+  padding: 75px 0 110px;
+  background: var(--cream);
+}
+
+.library-topline {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 55px;
+}
+
+.page-title {
+  margin: 18px 0 12px;
+  font-size: clamp(43px, 5vw, 68px);
+}
+
+.page-title em {
+  color: var(--rosewood);
+}
+
+.page-subtitle {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.library-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--border);
+}
+
+.library-count {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.library-count svg {
+  width: 16px;
+  height: 16px;
+  color: var(--rosewood);
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.sort-control select {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+}
+
+.scrapbook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.scrapbook-card {
+  min-width: 0;
+  padding: 13px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.scrapbook-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-md);
+}
+
+.scrapbook-card-cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 270px;
+  padding: 25px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--pink);
+  text-align: center;
+}
+
+.scrapbook-card:nth-child(3n + 2) .scrapbook-card-cover {
+  background: var(--sage);
+}
+
+.scrapbook-card:nth-child(3n + 3) .scrapbook-card-cover {
+  background: var(--lavender);
+}
+
+.scrapbook-card-cover::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(73, 61, 57, 0.18);
+}
+
+.cover-decoration span {
+  position: absolute;
+  color: rgba(169, 120, 112, 0.4);
+}
+
+.cover-flower {
+  top: 15px;
+  right: 22px;
+  font-size: 52px;
+}
+
+.cover-heart {
+  bottom: 12px;
+  left: 22px;
+  font-size: 50px;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+}
+
+.cover-eyebrow,
+.cover-footer {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.cover-title {
+  margin: 25px 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.scrapbook-card-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 5px 5px;
+}
+
+.card-info-main {
+  min-width: 0;
+}
+
+.card-title {
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.card-date,
+.card-page-count {
+  display: block;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.card-open-btn,
+.card-delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  transition: var(--transition);
+}
+
+.card-open-btn:hover {
+  background: var(--rosewood);
+  color: white;
+}
+
+.card-delete-btn:hover {
+  background: #F9E0E0;
+  color: #B75C5C;
+}
+
+.card-actions svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* EMPTY LIBRARY */
+
+.library-empty {
+  max-width: 500px;
+  margin: 45px auto;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.empty-illustration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 115px;
+  height: 115px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--rosewood);
+}
+
+.empty-illustration svg {
+  width: 48px;
+  height: 48px;
+}
+
+.empty-illustration span {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  font-size: 45px;
+}
+
+.empty-eyebrow {
+  color: var(--rosewood);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.library-empty h2 {
+  margin: 15px 0;
+  font-size: 39px;
+}
+
+.library-empty p {
+  margin-bottom: 25px;
+  color: var(--ink-soft);
+}
+
+/* =========================
+   13. EDITOR LAYOUT
+   ========================= */
+
+.editor-view {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--header-height));
+  min-height: 590px;
+  background: #F2ECE5;
+  overflow: hidden;
+}
+
+body:has(.editor-view:not([hidden])) .site-header,
+body:has(.editor-view:not([hidden])) .site-footer {
+  display: none;
+}
+
+body:has(.editor-view:not([hidden])) .editor-view {
+  height: 100vh;
+}
+
+/* EDITOR TOPBAR */
+
+.editor-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 76px;
+  padding: 12px 24px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+
+.editor-topbar-left,
+.editor-topbar-right,
+.editor-topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.editor-topbar-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.editor-topbar-right {
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.editor-project-info {
+  min-width: 0;
+}
+
+.editor-project-label {
+  display: block;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.editor-project-title {
+  width: min(250px, 100%);
+  padding: 3px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.editor-project-title:focus {
+  border-bottom: 1px solid var(--rosewood);
+}
+
+.save-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #71886D;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.save-status svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* EDITOR WORKSPACE */
+
+.editor-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* LEFT TOOLBAR */
+
+.editor-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 100px;
+  background: var(--paper);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 25px 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.sidebar-heading svg {
+  width: 17px;
+  height: 17px;
+  color: var(--rosewood);
+}
+
+.tool-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 9px;
+}
+
+.tool-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 72px;
+  padding: 10px 4px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 10px;
+  transition: var(--transition);
+}
+
+.tool-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tool-button:hover {
+  background: var(--cream-dark);
+}
+
+.tool-button.active {
+  background: var(--pink);
+  border-color: #EFCBD4;
+  color: var(--rosewood-dark);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 20px 5px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  text-align: center;
+}
+
+/* =========================
+   14. EDITOR OPTIONS PANEL
+   ========================= */
+
+.editor-options {
+  flex-shrink: 0;
+  width: 265px;
+  padding: 25px 20px;
+  overflow-y: auto;
+  background: var(--paper);
+  border-right: 1px solid var(--border);
+}
+
+.options-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.options-header h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.options-close {
+  width: 30px;
+  height: 30px;
+}
+
+.panel-description {
+  margin-bottom: 25px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.tool-panel {
+  animation: fadeIn 0.25s ease;
+}
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 155px;
+  padding: 20px;
+  border: 2px dashed #DDBBC0;
+  border-radius: 15px;
+  background: #FFF5F6;
+  color: var(--rosewood-dark);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.upload-area:hover {
+  background: var(--pink);
+  border-color: var(--rosewood);
+}
+
+.upload-area svg {
+  width: 30px;
+  height: 30px;
+}
+
+.upload-area strong {
+  font-size: 12px;
+}
+
+.upload-area span {
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.panel-divider {
+  margin: 28px 0 17px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-divider span {
+  display: inline-block;
+  position: relative;
+  top: 8px;
+  padding-right: 12px;
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.photo-style-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.photo-style {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 5px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.photo-style.active,
+.photo-style:hover {
+  border-color: var(--rosewood);
+  background: var(--pink);
+}
+
+.style-preview {
+  display: block;
+  width: 38px;
+  height: 42px;
+  background: var(--sage);
+}
+
+.style-polaroid {
+  border: 5px solid white;
+  border-bottom-width: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.style-classic {
+  border: 2px solid white;
+  box-shadow: var(--shadow-sm);
+}
+
+.style-rounded {
+  border-radius: 10px;
+}
+
+/* FORM CONTROLS */
+
+.field-label {
+  display: block;
+  margin: 18px 0 9px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: white;
+  color: var(--ink);
+  font-size: 13px;
+  transition: border-color var(--transition);
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  border-color: var(--rosewood);
+}
+
+.form-textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #B5A9A3;
+}
+
+.color-input {
+  display: block;
+  width: 100%;
+  height: 45px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  cursor: pointer;
+}
+
+#addTextBtn {
+  margin-top: 22px;
+}
+
+/* STICKERS */
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.sticker-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  font-size: 25px;
+  transition: var(--transition);
+}
+
+.sticker-option:hover {
+  transform: translateY(-4px) rotate(-5deg);
+  background: var(--pink);
+  border-color: var(--pink-dark);
+}
+
+/* PAPER COLORS */
+
+.paper-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.paper-option {
+  height: 64px;
+  border: 2px solid var(--border);
+  border-radius: 9px;
+  background: var(--paper-color);
+  transition: var(--transition);
+}
+
+.paper-option:hover {
+  transform: translateY(-3px);
+}
+
+.paper-option.active {
+  border-color: var(--rosewood);
+  box-shadow: 0 0 0 2px var(--pink);
+}
+
+/* LAYERS */
+
+.layers-list {
+  display: grid;
+  gap: 8px;
+}
+
+.layers-empty {
+  padding: 22px 10px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.layer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  text-align: left;
+  font-size: 12px;
+}
+
+.layer-item:hover,
+.layer-item.active {
+  border-color: var(--rosewood);
+  background: var(--pink);
+}
+
+/* =========================
+   15. CANVAS WORKSPACE
+   ========================= */
+
+.canvas-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  background-color: #EEE7DF;
+  background-image:
+    radial-gradient(#D9CEC3 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.canvas-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 55px;
+  padding: 8px 23px;
+  background: rgba(255, 252, 247, 0.95);
+  border-bottom: 1px solid var(--border);
+}
+
+.workspace-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.canvas-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.zoom-label {
+  min-width: 47px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+}
+
+.canvas-scroll-area {
+  display: flex;
+  align-items: flex-start;
+  justify-content: safe center;
+  flex: 1;
+  min-height: 0;
+  padding: 45px;
+  overflow: auto;
+}
+
+.canvas-scale-wrapper {
+  position: relative;
+  flex: 0 0 auto;
+  width: 650px;
+  height: 850px;
+}
+
+.scrapbook-canvas {
+  position: relative;
+  width: 650px;
+  height: 850px;
+  overflow: hidden;
+  background: #FFF9F0;
+  box-shadow:
+    0 2px 5px rgba(73, 61, 57, 0.06),
+    0 18px 55px rgba(73, 61, 57, 0.2);
+  transform-origin: top left;
+  touch-action: none;
+}
+
+.scrapbook-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px dashed rgba(169, 120, 112, 0.12);
+  pointer-events: none;
+}
+
+/* EMPTY CANVAS PLACEHOLDER */
+
+.canvas-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+  color: var(--rosewood);
+  text-align: center;
+  pointer-events: none;
+}
+
+.placeholder-flower {
+  margin-bottom: 15px;
+  font-size: 75px;
+  line-height: 1;
+  opacity: 0.45;
+}
+
+.canvas-placeholder h2 {
+  margin: 0 0 12px;
+  font-size: 43px;
+  font-style: italic;
+}
+
+.canvas-placeholder p {
+  max-width: 260px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.placeholder-bottom {
+  position: absolute;
+  bottom: 55px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+/* USER-CREATED CANVAS OBJECTS */
+
+.canvas-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transform-origin: center;
+}
+
+.canvas-item:active {
+  cursor: grabbing;
+}
+
+.canvas-item.selected {
+  outline: 2px dashed var(--rosewood);
+  outline-offset: 5px;
+}
+
+.canvas-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.canvas-item.item-photo {
+  background: white;
+  box-shadow: 0 7px 20px rgba(73, 61, 57, 0.2);
+}
+
+.canvas-item.item-photo.photo-polaroid {
+  padding: 10px 10px 38px;
+}
+
+.canvas-item.item-photo.photo-classic {
+  padding: 7px;
+}
+
+.canvas-item.item-photo.photo-rounded {
+  padding: 0;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.canvas-item.item-photo.photo-rounded img {
+  border-radius: 15px;
+}
+
+.canvas-item.item-text {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+.canvas-item.item-sticker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  line-height: 1;
+}
+
+.canvas-item .resize-handle {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  z-index: 5;
+  width: 19px;
+  height: 19px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: var(--rosewood);
+  box-shadow: var(--shadow-sm);
+  cursor: nwse-resize;
+}
+
+.canvas-item:not(.selected) .resize-handle {
+  display: none;
+}
+
+/* SELECTED OBJECT TOOLBAR */
+
+.selection-toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% - 30px);
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: white;
+  box-shadow: var(--shadow-lg);
+  transform: translateX(-50%);
+}
+
+.selection-label {
+  padding: 0 10px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.danger-button {
+  color: #B75C5C;
+}
+
+.danger-button:hover {
+  background: #F9E0E0;
+}
+
+/* =========================
+   16. EDITOR BOTTOM BAR
+   ========================= */
+
+.editor-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 65px;
+  padding: 10px 25px;
+  background: var(--paper);
+  border-top: 1px solid var(--border);
+}
+
+.page-navigation,
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-navigation span {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* =========================
+   17. MODALS
+   ========================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(45, 35, 32, 0.5);
+  backdrop-filter: blur(7px);
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-card {
+  position: relative;
+  width: min(100%, 470px);
+  max-height: calc(100vh - 40px);
+  padding: 42px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--shadow-lg);
+  animation: modalEnter 0.3s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+.modal-decoration {
+  margin-bottom: 10px;
+  color: var(--rosewood);
+  font-size: 43px;
+  line-height: 1;
+}
+
+.modal-eyebrow {
+  color: var(--rosewood);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.modal-card h2 {
+  margin: 15px 0;
+  font-size: 40px;
+}
+
+.modal-card h2 em {
+  color: var(--rosewood);
+}
+
+.modal-card > p {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.modal-card form {
+  margin-top: 25px;
+}
+
+.modal-card form .btn {
+  margin-top: 25px;
+}
+
+.confirm-modal {
+  max-width: 410px;
+  text-align: center;
+}
+
+.confirm-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #F9E0E0;
+  color: #B75C5C;
+}
+
+.confirm-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.confirm-modal h2 {
+  font-size: 32px;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.confirm-actions .btn {
+  flex: 1;
+}
+
+/* =========================
+   18. TOAST NOTIFICATION
+   ========================= */
+
+.toast {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 40px);
+  padding: 14px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+  font-size: 12px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.toast svg {
+  width: 19px;
+  height: 19px;
+  color: #7E9C79;
+}
+
+/* =========================
+   19. ANIMATIONS
+   ========================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes artFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content {
+  animation: slideUp 0.8s ease both;
+}
+
+.feature-card {
+  animation: slideUp 0.7s ease both;
+}
+
+.feature-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.feature-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+/* =========================
+   20. TABLET RESPONSIVENESS
+   ========================= */
+
+@media (max-width: 1050px) {
+
+  .hero-layout {
+    gap: 25px;
+  }
+
+  .hero-title {
+    font-size: clamp(44px, 5.4vw, 65px);
+  }
+
+  .hero-art {
+    transform: scale(0.9);
+    transform-origin: center;
+  }
+
+  .how-layout {
+    gap: 45px;
+  }
+
+  .editor-options {
+    width: 225px;
+    padding: 20px 14px;
+  }
+
+  .editor-sidebar {
+    width: 82px;
+  }
+
+  .editor-topbar-center {
+    display: none;
+  }
+
+  .scrapbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* =========================
+   21. MOBILE RESPONSIVENESS
+   ========================= */
+
+@media (max-width: 768px) {
+
+  :root {
+    --header-height: 72px;
+  }
+
+  .container {
+    width: min(100% - 32px, 1180px);
+  }
+
+  .section-spacing {
+    padding: 75px 0;
+  }
+
+  .navbar {
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+  }
+
+  .nav-create-btn {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 15px 25px;
+    border-bottom: 1px solid var(--border);
+    background: var(--paper);
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 14px 0;
+  }
+
+  .nav-link.active::after {
+    width: 30px;
+  }
+
+  /* HERO */
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding-top: 65px;
+    padding-bottom: 60px;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-content .eyebrow {
+    justify-content: center;
+  }
+
+  .hero-title {
+    margin: 25px auto;
+    font-size: clamp(46px, 9vw, 68px);
+  }
+
+  .hero-description {
+    margin-inline: auto;
+  }
+
+  .hero-actions,
+  .hero-note {
+    justify-content: center;
+  }
+
+  .hero-art {
+    width: min(100%, 480px);
+    height: 460px;
+    margin: 15px auto 0;
+    animation: none;
+  }
+
+  .hero-polaroid {
+    width: 190px;
+  }
+
+  .polaroid-image {
+    height: 160px;
+  }
+
+  .polaroid-one {
+    left: 20px;
+  }
+
+  .polaroid-two {
+    right: 15px;
+  }
+
+  .hero-paper-note {
+    right: 50px;
+    bottom: 20px;
+  }
+
+  .hero-bottom-decoration {
+    gap: 15px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 8px;
+  }
+
+  /* FEATURES */
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .feature-card {
+    min-height: 255px;
+  }
+
+  /* HOW */
+
+  .how-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .how-art {
+    min-height: 400px;
+  }
+
+  /* FOOTER */
+
+  .footer-layout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-right {
+    text-align: left;
+  }
+
+  /* LIBRARY */
+
+  .library-view {
+    padding: 55px 0 75px;
+  }
+
+  .library-topline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 35px;
+  }
+
+  .scrapbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .scrapbook-card-cover {
+    min-height: 230px;
+  }
+
+  .cover-title {
+    font-size: 27px;
+  }
+
+  /* EDITOR */
+
+  .editor-topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 15px;
+  }
+
+  .editor-topbar-left {
+    flex: 1 1 100%;
+  }
+
+  .editor-topbar-right {
+    justify-content: flex-end;
+    flex: 1 1 100%;
+  }
+
+  .editor-project-title {
+    font-size: 19px;
+  }
+
+  .editor-sidebar {
+    width: 70px;
+  }
+
+  .sidebar-heading {
+    font-size: 7px;
+  }
+
+  .tool-button {
+    min-height: 65px;
+    font-size: 9px;
+  }
+
+  .tool-button svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .editor-options {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 70px;
+    z-index: 30;
+    width: min(280px, calc(100vw - 70px));
+    box-shadow: var(--shadow-lg);
+  }
+
+  .editor-workspace {
+    position: relative;
+  }
+
+  .canvas-scroll-area {
+    padding: 25px;
+  }
+
+  .canvas-toolbar {
+    padding: 8px 12px;
+  }
+
+  .workspace-label {
+    display: none;
+  }
+
+  .canvas-toolbar-right {
+    margin-left: auto;
+  }
+
+  .editor-bottom-bar {
+    padding: 10px;
+  }
+
+  .page-actions {
+    gap: 5px;
+  }
+
+  .page-actions .btn {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .selection-toolbar {
+    bottom: 12px;
+    gap: 1px;
+    padding: 6px;
+  }
+
+  .selection-label {
+    display: none;
+  }
+
+}
+
+/* =========================
+   22. SMALL MOBILE SCREENS
+   ========================= */
+
+@media (max-width: 480px) {
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .hero-title {
+    font-size: 45px;
+  }
+
+  .hero-title-small {
+    font-size: 18px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-art {
+    height: 370px;
+  }
+
+  .hero-art-paper {
+    inset: 20px 5px;
+  }
+
+  .hero-polaroid {
+    width: 145px;
+    padding: 7px 7px 20px;
+  }
+
+  .polaroid-image {
+    height: 125px;
+  }
+
+  .photo-symbol {
+    font-size: 65px;
+  }
+
+  .polaroid-one {
+    top: 110px;
+    left: 10px;
+  }
+
+  .polaroid-two {
+    top: 135px;
+    right: 10px;
+  }
+
+  .hero-art-label {
+    left: 25px;
+    font-size: 8px;
+  }
+
+  .hero-paper-note {
+    right: 30px;
+    bottom: 20px;
+    width: 165px;
+    min-height: 90px;
+    padding: 10px 14px;
+  }
+
+  .hero-paper-note > span:first-child {
+    font-size: 15px;
+  }
+
+  .hero-paper-note p {
+    font-size: 10px;
+  }
+
+  .hero-sticker {
+    font-size: 40px;
+  }
+
+  .hero-art-footer {
+    left: 22px;
+    bottom: 25px;
+    font-size: 7px;
+  }
+
+  .hero-bottom-decoration span:nth-child(n+6) {
+    display: none;
+  }
+
+  .section-heading h2,
+  .how-content h2 {
+    font-size: 38px;
+  }
+
+  .how-art {
+    min-height: 340px;
+  }
+
+  .how-art-card {
+    transform: rotate(-5deg) scale(0.85);
+  }
+
+  .cta-section h2 {
+    font-size: 44px;
+  }
+
+  .scrapbook-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scrapbook-card-cover {
+    min-height: 280px;
+  }
+
+  .library-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .modal-card {
+    padding: 30px 23px;
+  }
+
+  .modal-card h2 {
+    font-size: 33px;
+  }
+
+  .editor-topbar-right {
+    gap: 5px;
+  }
+
+  .editor-topbar-right .btn {
+    padding: 8px 9px;
+  }
+
+  .editor-sidebar {
+    width: 62px;
+  }
+
+  .editor-options {
+    left: 62px;
+  }
+
+  .editor-bottom-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .page-navigation,
+  .page-actions {
+    justify-content: center;
+  }
+
+}
+
+/* =========================
+   23. REDUCED MOTION
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
+
+
+.canvas-item {
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+.canvas-item.item-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.canvas-item.selected {
+  outline: 2px dashed #A97870;
+  outline-offset: 5px;
+}
+
+.canvas-item .resize-handle {
+  touch-action: none;
+}
+
+.tool-button,
+.sticker-option,
+.paper-option,
+.photo-style {
+  cursor: pointer;
+}
+
+.layer-item.active {
+  background: #F6DDE4;
+  border-color: #A97870;
+}
+
+@media (max-width: 768px) {
+  .canvas-workspace {
+    min-width: 0;
+  }
+
+  .canvas-scroll-area {
+    overscroll-behavior: contain;
+  }
+
+  .editor-topbar-right {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ==========================================
+   STEP 4B — PHOTO UPLOAD FEEDBACK
+   ========================================== */
+
+.upload-area.is-uploading {
+  opacity: 0.65;
+  pointer-events: none;
+  background: #F6DDE4;
+  border-color: #A97870;
+}
+
+.upload-area.is-uploading svg {
+  animation: uploadPulse 1s ease-in-out infinite;
+}
+
+@keyframes uploadPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.save-status {
+  transition: color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-area.is-uploading svg {
+    animation: none;
+  }
+}
+
+
+/* ==========================================
+   STEP 5 — KAWAII SCRAPBOOK GAME
+   Visual redesign
+   ========================================== */
+
+:root {
+  --cream: #fff8f5;
+  --cream-dark: #ffefe9;
+  --paper: #fffdf8;
+  --pink: #ffe0eb;
+  --pink-dark: #f5a9c5;
+  --sage: #dceccf;
+  --lavender: #e9dfff;
+  --peach: #ffe2cb;
+  --rosewood: #bd7795;
+  --rosewood-dark: #985773;
+  --ink: #654e62;
+  --ink-soft: #8f7288;
+  --muted: #a68d9f;
+  --kawaii-shadow: 0 8px 0 #e9b5c9,
+                   0 16px 28px rgba(150, 88, 119, .12);
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 16%,
+      rgba(255, 210, 229, .7), transparent 30%),
+    radial-gradient(circle at 90% 45%,
+      rgba(221, 212, 255, .55), transparent 30%),
+    #fff9f5;
+}
+
+/* Header */
+
+.site-header {
+  background: rgba(255, 249, 251, .95);
+  border-bottom: 2px solid #f7d4e1;
+  box-shadow: 0 5px 22px rgba(189,119,149,.07);
+}
+
+.brand {
+  color: #aa6685;
+  font-weight: 800;
+}
+
+.nav-link {
+  border-radius: 999px;
+  transition: background .2s, transform .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #ffe2ed;
+  color: #a65c7f;
+}
+
+button {
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+button:not(:disabled):active {
+  transform: translateY(1px) scale(.98);
+}
+
+/* Home page */
+
+.home-view {
+  position: relative;
+  overflow: hidden;
+}
+
+.home-view::before,
+.home-view::after {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  font-size: clamp(35px, 6vw, 75px);
+  opacity: .5;
+  animation: kawaiiFloat 5s ease-in-out infinite;
+}
+
+.home-view::before {
+  content: "🌸";
+  top: 130px;
+  left: 4%;
+}
+
+.home-view::after {
+  content: "🎀";
+  top: 310px;
+  right: 5%;
+  animation-delay: -2.5s;
+}
+
+.home-view h1,
+.library-view h1 {
+  color: #a65e82;
+}
+
+.home-view .hero,
+.home-view .hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.home-view .hero {
+  background:
+    radial-gradient(circle at 10% 20%, #ffe4ef, transparent 40%),
+    radial-gradient(circle at 90% 80%, #e9e0ff, transparent 40%);
+}
+
+.home-view .hero h1 {
+  text-shadow: 3px 4px 0 rgba(255,255,255,.8);
+}
+
+.home-view .hero p {
+  color: #856e81;
+}
+
+/* Library / bookshelf */
+
+.library-view {
+  background:
+    radial-gradient(circle at 20% 10%, #ffe5ef, transparent 38%),
+    radial-gradient(circle at 80% 70%, #efe5ff, transparent 42%),
+    #fff9f5;
+}
+
+#scrapbookGrid {
+  position: relative;
+  padding: 25px 14px 34px;
+  border-radius: 24px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 332px,
+      #c98c9c 333px,
+      #d9a4ac 343px,
+      #f4c5c8 354px,
+      transparent 365px
+    ),
+    linear-gradient(135deg, #fff2ed, #ffe9f2);
+  border: 4px solid #f5cad8;
+  box-shadow: 0 12px 35px rgba(174,105,135,.12);
+}
+
+.scrapbook-card {
+  position: relative;
+  border: 3px solid #f5d3e0;
+  border-radius: 22px;
+  background: #fffdfb;
+  overflow: hidden;
+  box-shadow: 0 7px 0 #e9b6c8,
+              0 14px 20px rgba(140,85,110,.12);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.scrapbook-card:hover {
+  transform: translateY(-8px) rotate(-1deg);
+  box-shadow: 0 11px 0 #e9b6c8,
+              0 20px 30px rgba(140,85,110,.18);
+}
+
+.scrapbook-card-cover {
+  position: relative;
+  border-radius: 16px;
+  margin: 10px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 25%,
+      rgba(255,255,255,.55) 0 5px,
+      transparent 6px),
+    linear-gradient(145deg, #ffd4e5, #e7d9ff);
+  box-shadow: inset 5px 0 0 rgba(255,255,255,.45);
+}
+
+.scrapbook-card:nth-child(4n + 2)
+.scrapbook-card-cover {
+  background: linear-gradient(145deg, #dceccf, #fff0c8);
+}
+
+.scrapbook-card:nth-child(4n + 3)
+.scrapbook-card-cover {
+  background: linear-gradient(145deg, #e5d9ff, #ffddec);
+}
+
+.scrapbook-card:nth-child(4n + 4)
+.scrapbook-card-cover {
+  background: linear-gradient(145deg, #ffe1c9, #ffcedf);
+}
+
+.scrapbook-card-cover::before {
+  content: "✿";
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 28px;
+  color: rgba(255,255,255,.9);
+  z-index: 2;
+}
+
+.scrapbook-card-cover::after {
+  content: "♡";
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  font-size: 30px;
+  color: rgba(255,255,255,.9);
+  z-index: 2;
+}
+
+.cover-title {
+  color: #83526f;
+  text-shadow: 1px 2px 0 rgba(255,255,255,.7);
+}
+
+.scrapbook-card-info {
+  background: #fffdfb;
+}
+
+/* Editor desk */
+
+.editor-view {
+  background: #fff3f7;
+}
+
+.editor-topbar,
+.editor-bottom-bar {
+  background: #fffafc;
+  border-color: #f4c9d9;
+}
+
+.editor-workspace {
+  background: #fff0f5;
+}
+
+.editor-sidebar {
+  background: #fff9fb;
+  border-right: 2px solid #f4c9d9;
+}
+
+.editor-options {
+  background: #fffdfc;
+  border-right: 2px solid #f4c9d9;
+}
+
+.canvas-workspace {
+  position: relative;
+  background-color: #f8dfe8;
+  background-image:
+    radial-gradient(#e8b9cb 1.3px, transparent 1.3px),
+    linear-gradient(130deg, #fff0e7, #f9dfeb 60%, #eae1ff);
+  background-size: 25px 25px, 100% 100%;
+}
+
+.canvas-workspace::before {
+  content: "✿  your cozy creative corner  ✿";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #b87d99;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#canvasScaleWrapper {
+  filter: drop-shadow(0 18px 18px rgba(138,80,104,.17));
+}
+
+#scrapbookCanvas {
+  background-color: #fff9f0;
+  border: 9px solid #fffdfb;
+  box-shadow:
+    0 0 0 3px #efb9d0,
+    12px 15px 0 rgba(186,118,148,.12);
+}
+
+.tool-button {
+  border-radius: 15px;
+}
+
+.tool-button:hover,
+.tool-button.active {
+  background: #ffe0ed;
+  color: #a65d83;
+}
+
+.photo-style,
+.paper-option,
+.sticker-option {
+  border-radius: 15px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.sticker-option:hover {
+  transform: translateY(-4px) rotate(-5deg) scale(1.08);
+  background: #ffe4ee;
+  box-shadow: 0 4px 0 #efc3d3;
+}
+
+.layer-item {
+  border-radius: 12px;
+}
+
+.layer-item.active {
+  background: #ffe1ec;
+  border-color: #dca5bc;
+}
+
+/* Game-like controls */
+
+#saveProjectBtn,
+#exportBtn,
+#addPageBtn,
+#navCreateBtn,
+#heroCreateBtn,
+#libraryCreateBtn {
+  border-radius: 999px;
+  box-shadow: 0 4px 0 rgba(165,94,126,.3);
+}
+
+#saveProjectBtn:hover,
+#exportBtn:hover,
+#addPageBtn:hover {
+  box-shadow: 0 6px 0 rgba(165,94,126,.3);
+}
+
+#pageIndicator {
+  color: #a46b88;
+  font-weight: 800;
+}
+
+/* Modals and toast */
+
+#createModal .modal-content,
+#confirmModal .modal-content {
+  border: 3px solid #f2c3d6;
+  border-radius: 25px;
+}
+
+#toast {
+  border-radius: 18px;
+}
+
+/* Additional sticker section */
+
+.kawaii-sticker-heading {
+  margin: 18px 0 10px;
+  color: #a86d8a;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.kawaii-sticker-category {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.kawaii-sticker-category .sticker-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 49px;
+  height: 49px;
+  border: 2px solid #f6d5e1;
+  background: #fff8fb;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* Cute floating decorations */
+
+.kawaii-float {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .5;
+  animation: kawaiiFloat 5s ease-in-out infinite;
+}
+
+.kawaii-float.one {
+  top: 19%;
+  right: 3%;
+  font-size: 28px;
+}
+
+.kawaii-float.two {
+  bottom: 14%;
+  left: 2%;
+  font-size: 24px;
+  animation-delay: -2s;
+}
+
+.kawaii-float.three {
+  bottom: 25%;
+  right: 5%;
+  font-size: 20px;
+  animation-delay: -3s;
+}
+
+/* Animations */
+
+@keyframes kawaiiFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-13px) rotate(5deg);
+  }
+}
+
+@keyframes kawaiiAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kawaiiPop {
+  0% { transform: scale(.85); opacity: .5; }
+  65% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.scrapbook-card {
+  animation: kawaiiAppear .45s ease both;
+}
+
+.canvas-item.kawaii-new {
+  animation: kawaiiPop .3s ease both;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .kawaii-float,
+  .home-view::before,
+  .home-view::after,
+  .scrapbook-card,
+  .canvas-item.kawaii-new {
+    animation: none !important;
+  }
+
+  button,
+  .scrapbook-card,
+  .sticker-option {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #scrapbookGrid {
+    padding: 15px 10px 25px;
+    background: linear-gradient(#fff1f5, #ffe5ef);
+  }
+
+  .canvas-workspace::before {
+    display: none;
+  }
+
+  .kawaii-float {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   STEP 5A — KAWAII COZY SCRAPBOOK GAME MAIN MENU
+   Homepage-only redesign
+   ========================================================= */
+
+#homeView.kawaii-home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 18%, #ffe2ef 0, transparent 32%),
+    radial-gradient(circle at 90% 25%, #e8ddff 0, transparent 30%),
+    linear-gradient(180deg, #fff6fc, #fffaf0 65%, #fff1f7);
+  color: #67465f;
+}
+
+/* Floating background decorations */
+
+.kawaii-home .game-floating-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.kawaii-home .decor {
+  position: absolute;
+  font-size: 36px;
+  opacity: 0.48;
+  animation: cozyFloat 5s ease-in-out infinite;
+}
+
+.kawaii-home .decor-1 { top: 4%; left: 5%; color: #ed94bb; }
+.kawaii-home .decor-2 { top: 12%; right: 6%; color: #e89ab7; animation-delay: -1s; }
+.kawaii-home .decor-3 { top: 30%; left: 3%; color: #c3a0e9; animation-delay: -2s; }
+.kawaii-home .decor-4 { top: 48%; right: 4%; animation-delay: -3s; }
+.kawaii-home .decor-5 { top: 72%; left: 7%; color: #e8a6c8; }
+.kawaii-home .decor-6 { bottom: 8%; right: 10%; color: #c2a1e5; }
+
+/* Main menu layout */
+
+.kawaii-home .kawaii-game-hero {
+  position: relative;
+  z-index: 1;
+  width: min(1150px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 65px 0 85px;
+}
+
+.kawaii-home .game-menu-window {
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 30px;
+  background: #fffafc;
+  box-shadow:
+    0 14px 0 #f2c9df,
+    0 28px 65px rgba(163, 91, 137, 0.17);
+  animation: gameMenuAppear 0.7s ease both;
+}
+
+/* Game window title bar */
+
+.kawaii-home .game-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 55px;
+  padding: 12px 24px;
+  background: #f8c9df;
+  border-bottom: 3px solid #f1b6d2;
+}
+
+.kawaii-home .game-window-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.kawaii-home .game-window-dots span {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(150, 75, 115, 0.18);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.kawaii-home .game-window-dots span:nth-child(2) {
+  background: #ffe5a8;
+}
+
+.kawaii-home .game-window-dots span:nth-child(3) {
+  background: #d9f1c8;
+}
+
+.kawaii-home .game-window-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #965a7b;
+}
+
+.kawaii-home .game-window-star {
+  font-size: 24px;
+  color: #fff;
+}
+
+/* Main menu interior */
+
+.kawaii-home .game-menu-content {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 30px;
+  min-height: 520px;
+  padding: 55px 65px;
+  background:
+    radial-gradient(#f7d8e8 1.2px, transparent 1.2px),
+    linear-gradient(135deg, #fffafd, #fff2f8);
+  background-size: 23px 23px, auto;
+}
+
+.kawaii-home .game-menu-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.kawaii-home .game-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border: 2px solid #f6d4e5;
+  border-radius: 30px;
+  background: #fff;
+  color: #ad7292;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.kawaii-home .game-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a9d69b;
+  box-shadow: 0 0 0 3px #e5f4de;
+}
+
+.kawaii-home .game-eyebrow {
+  margin: 30px 0 6px;
+  color: #d68cac;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.kawaii-home #heroTitle {
+  margin: 0 0 22px;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(48px, 6vw, 79px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.065em;
+  color: #855575;
+  text-shadow: 3px 4px 0 #ffe0ed;
+}
+
+.kawaii-home #heroTitle span {
+  display: block;
+  color: #e58eb8;
+}
+
+.kawaii-home .game-description {
+  max-width: 430px;
+  margin-bottom: 30px;
+  color: #93788a;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Game menu buttons */
+
+.kawaii-home .game-menu-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.kawaii-home .game-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 57px;
+  padding: 14px 26px;
+  border: 3px solid transparent;
+  border-radius: 18px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.kawaii-home .game-btn-primary {
+  background: #ee9fc5;
+  border-color: #e78bb7;
+  color: #fff;
+  box-shadow: 0 6px 0 #cc78a5;
+}
+
+.kawaii-home .game-btn-secondary {
+  background: #fff;
+  border-color: #eac5df;
+  color: #a66c91;
+  box-shadow: 0 6px 0 #e8d2e2;
+}
+
+.kawaii-home .game-btn:hover {
+  transform: translateY(-4px);
+}
+
+.kawaii-home .game-btn-primary:hover {
+  background: #e98dbb;
+  box-shadow: 0 10px 0 #cc78a5;
+}
+
+.kawaii-home .game-btn-secondary:hover {
+  background: #fff0f8;
+  box-shadow: 0 10px 0 #e8d2e2;
+}
+
+.kawaii-home .game-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #cc78a5;
+}
+
+.kawaii-home .game-menu-note {
+  margin-top: 32px;
+  color: #b18fa6;
+  font-size: 12px;
+}
+
+/* Illustrated scrapbook */
+
+.kawaii-home .game-menu-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 440px;
+}
+
+.kawaii-home .game-menu-art::before {
+  content: "";
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  max-width: 100%;
+  border-radius: 50%;
+  background: #fbe0ed;
+  box-shadow: 0 0 0 22px rgba(255, 230, 242, 0.7);
+}
+
+.kawaii-home .game-scrapbook {
+  position: relative;
+  width: 270px;
+  height: 355px;
+  transform: rotate(-9deg);
+  filter: drop-shadow(15px 19px 8px rgba(145, 85, 122, 0.18));
+  animation: cozyBookFloat 5s ease-in-out infinite;
+}
+
+.kawaii-home .game-book-spine {
+  position: absolute;
+  inset: 8px auto 0 -15px;
+  width: 34px;
+  border-radius: 12px 0 0 12px;
+  background: #d88bb6;
+  border: 3px solid #ba6f9b;
+}
+
+.kawaii-home .game-book-cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 28px 26px;
+  border: 5px solid #d58bb4;
+  border-radius: 15px 22px 22px 15px;
+  background:
+    radial-gradient(#fff4f8 2px, transparent 2px),
+    #f7b9d7;
+  background-size: 24px 24px;
+  text-align: center;
+}
+
+.kawaii-home .game-book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 2px dashed rgba(255,255,255,0.8);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.kawaii-home .game-book-tape {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 75px;
+  height: 28px;
+  background: rgba(255, 248, 200, 0.8);
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.kawaii-home .game-book-top {
+  position: relative;
+  z-index: 1;
+  color: #925d7e;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.kawaii-home .game-book-top span {
+  display: block;
+  margin-top: 4px;
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+
+.kawaii-home .game-book-photo {
+  position: relative;
+  z-index: 1;
+  width: 175px;
+  height: 155px;
+  margin: 22px auto 12px;
+  padding: 8px 8px 23px;
+  background: #fff;
+  box-shadow: 0 5px 12px rgba(130, 65, 105, 0.18);
+  transform: rotate(4deg);
+}
+
+.kawaii-home .game-photo-sky {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(#bfe4fa, #fce5d5);
+}
+
+.kawaii-home .game-photo-sun {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffe6a3;
+}
+
+.kawaii-home .game-photo-cloud {
+  position: absolute;
+  width: 65px;
+  height: 19px;
+  border-radius: 30px;
+  background: #fff;
+}
+
+.kawaii-home .cloud-a { top: 28px; left: 10px; }
+.kawaii-home .cloud-b { top: 63px; right: 8px; transform: scale(.7); }
+
+.kawaii-home .game-photo-hill {
+  position: absolute;
+  left: -25px;
+  bottom: -65px;
+  width: 230px;
+  height: 135px;
+  border-radius: 50%;
+  background: #a8d7b0;
+}
+
+.kawaii-home .game-book-flower,
+.kawaii-home .game-book-heart {
+  position: absolute;
+  z-index: 2;
+  font-size: 35px;
+}
+
+.kawaii-home .game-book-flower {
+  left: 5px;
+  bottom: 55px;
+}
+
+.kawaii-home .game-book-heart {
+  right: 15px;
+  top: 90px;
+  color: #ed6fa8;
+}
+
+.kawaii-home .game-book-caption {
+  position: relative;
+  z-index: 1;
+  color: #985f84;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-style: italic;
+}
+
+.kawaii-home .game-art-sparkle,
+.kawaii-home .game-art-sticker {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  animation: cozyFloat 4s ease-in-out infinite;
+}
+
+.kawaii-home .sparkle-a { top: 5%; left: 16%; color: #f1af53; font-size: 42px; }
+.kawaii-home .sparkle-b { top: 12%; right: 12%; color: #e6a0c1; font-size: 50px; }
+.kawaii-home .sparkle-c { bottom: 8%; left: 12%; color: #e68fb4; font-size: 48px; }
+.kawaii-home .sticker-bow { top: 4%; right: 4%; font-size: 55px; }
+.kawaii-home .sticker-star { bottom: 8%; right: 8%; font-size: 50px; }
+.kawaii-home .sticker-heart { bottom: 18%; left: 3%; font-size: 43px; }
+
+/* Bottom strip */
+
+.kawaii-home .game-window-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 28px;
+  background: #fce5ef;
+  border-top: 2px solid #f4d0e1;
+  color: #a57695;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+/* How to play */
+
+.kawaii-home .kawaii-features {
+  position: relative;
+  z-index: 1;
+  padding: 85px 24px 100px;
+  background: rgba(255,255,255,0.5);
+}
+
+.kawaii-home .kawaii-section-heading {
+  max-width: 650px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.kawaii-home .kawaii-section-tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #ca85a9;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.kawaii-home .kawaii-section-heading h2,
+.kawaii-home .kawaii-end-card h2 {
+  color: #885b7a;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(30px, 4vw, 45px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.kawaii-home .kawaii-section-heading p,
+.kawaii-home .kawaii-end-card p {
+  color: #987f91;
+}
+
+.kawaii-home .kawaii-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.kawaii-home .kawaii-feature-card {
+  padding: 35px 28px;
+  border: 3px solid #fff;
+  border-radius: 26px;
+  background: #ffe6f0;
+  box-shadow: 0 8px 0 #f3cadc;
+  transition: transform 0.25s ease;
+}
+
+.kawaii-home .kawaii-feature-card:nth-child(2) {
+  background: #f0e7ff;
+  box-shadow: 0 8px 0 #ddd0f5;
+}
+
+.kawaii-home .kawaii-feature-card:nth-child(3) {
+  background: #e9f4df;
+  box-shadow: 0 8px 0 #d3e5c6;
+}
+
+.kawaii-home .kawaii-feature-card:hover {
+  transform: translateY(-7px);
+}
+
+.kawaii-home .kawaii-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  margin-bottom: 22px;
+  border: 3px solid rgba(255,255,255,0.85);
+  border-radius: 22px;
+  background: rgba(255,255,255,0.55);
+  font-size: 34px;
+}
+
+.kawaii-home .feature-level {
+  display: block;
+  margin-bottom: 12px;
+  color: #ac7897;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.kawaii-home .kawaii-feature-card h3 {
+  margin-bottom: 12px;
+  color: #825a76;
+  font-family: "DM Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.kawaii-home .kawaii-feature-card p {
+  margin: 0;
+  color: #91788b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.kawaii-home .kawaii-feature-action {
+  margin-top: 45px;
+  text-align: center;
+}
+
+/* Final call to action */
+
+.kawaii-home .kawaii-end-section {
+  padding: 40px 24px 110px;
+}
+
+.kawaii-home .kawaii-end-card {
+  max-width: 850px;
+  margin: auto;
+  padding: 65px 35px;
+  border: 4px solid #fff;
+  border-radius: 32px;
+  background: #fce4f0;
+  box-shadow: 0 12px 0 #f1c6dd;
+  text-align: center;
+}
+
+.kawaii-home .kawaii-end-decor {
+  margin-bottom: 20px;
+  font-size: 34px;
+}
+
+.kawaii-home .kawaii-end-card p {
+  margin-bottom: 28px;
+}
+
+/* Animations */
+
+@keyframes cozyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@keyframes cozyBookFloat {
+  0%, 100% { transform: translateY(0) rotate(-9deg); }
+  50% { transform: translateY(-13px) rotate(-6deg); }
+}
+
+@keyframes gameMenuAppear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .kawaii-home .game-menu-content {
+    grid-template-columns: 1fr;
+    padding: 45px 30px;
+    text-align: center;
+  }
+
+  .kawaii-home .game-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .kawaii-home .game-menu-buttons {
+    align-items: center;
+  }
+
+  .kawaii-home .game-menu-art {
+    min-height: 400px;
+  }
+
+  .kawaii-home .kawaii-feature-grid {
+    grid-template-columns: 1fr;
+    max-width: 470px;
+  }
+}
+
+@media (max-width: 520px) {
+  .kawaii-home .kawaii-game-hero {
+    width: calc(100% - 22px);
+    padding: 30px 0 60px;
+  }
+
+  .kawaii-home .game-menu-window {
+    border-radius: 22px;
+  }
+
+  .kawaii-home .game-window-bar {
+    padding: 12px;
+  }
+
+  .kawaii-home .game-window-label {
+    font-size: 9px;
+  }
+
+  .kawaii-home .game-menu-content {
+    padding: 40px 18px;
+  }
+
+  .kawaii-home #heroTitle {
+    font-size: 49px;
+  }
+
+  .kawaii-home .game-btn {
+    width: 100%;
+  }
+
+  .kawaii-home .game-menu-art {
+    min-height: 355px;
+  }
+
+  .kawaii-home .game-menu-art::before {
+    width: 280px;
+    height: 280px;
+  }
+
+  .kawaii-home .game-scrapbook {
+    transform-origin: center;
+    scale: .83;
+  }
+
+  .kawaii-home .game-window-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .kawaii-home .kawaii-end-card {
+    padding: 45px 20px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .kawaii-home .decor,
+  .kawaii-home .game-menu-window,
+  .kawaii-home .game-scrapbook,
+  .kawaii-home .game-art-sparkle,
+  .kawaii-home .game-art-sticker {
+    animation: none !important;
+  }
+
+  .kawaii-home .game-btn,
+  .kawaii-home .kawaii-feature-card {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================
+   STEP 5C — SCRAPBOOK READING MODE
+   ========================================== */
+
+.reading-view {
+  min-height: 100vh;
+  padding: 45px 24px 80px;
+  background:
+    radial-gradient(circle at 15% 20%, #ffe0ee, transparent 40%),
+    radial-gradient(circle at 85% 80%, #e9defc, transparent 45%),
+    #fff7fb;
+}
+
+.reading-container {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+/* Reading header */
+
+.reading-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 45px;
+}
+
+.reading-heading {
+  text-align: center;
+}
+
+.reading-heading span {
+  color: #c58aa7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.reading-heading h1 {
+  margin: 8px 0 0;
+  color: #8f5d79;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 4vw, 42px);
+}
+
+/* Book layout */
+
+.reading-book-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.reading-book {
+  width: min(100%, 650px);
+  flex-shrink: 1;
+  min-width: 0;
+  padding: 12px 17px 17px 12px;
+  border-radius: 9px 24px 24px 9px;
+  background: #e9b6ca;
+  box-shadow:
+    -10px 5px 0 #bd8aa4,
+    0 22px 45px rgba(118, 68, 96, 0.2);
+}
+
+.reading-page-frame {
+  width: 100%;
+  aspect-ratio: 650 / 850;
+  overflow: hidden;
+  border-radius: 3px 15px 15px 3px;
+  background: #fff9f0;
+  box-shadow: inset 4px 0 12px rgba(95, 58, 68, .12);
+}
+
+.reading-page {
+  position: relative;
+  width: 650px;
+  height: 850px;
+  overflow: hidden;
+  background: #fff9f0;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.reading-arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border: 2px solid #e7b8cf;
+  border-radius: 50%;
+  background: white;
+  color: #a76b91;
+  font-size: 21px;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+
+.reading-arrow:hover:not(:disabled) {
+  background: #ffe4ef;
+  transform: scale(1.08);
+}
+
+.reading-arrow:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.reading-bottom {
+  margin-top: 35px;
+  text-align: center;
+}
+
+.reading-bottom span {
+  display: inline-block;
+  padding: 10px 25px;
+  border: 2px solid #efc4d7;
+  border-radius: 25px;
+  background: white;
+  color: #a16d8b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.reading-bottom p {
+  margin-top: 15px;
+  color: #b48aa2;
+  font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .reading-view {
+    padding: 25px 12px 50px;
+  }
+
+  .reading-topbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .reading-heading {
+    order: -1;
+    width: 100%;
+  }
+
+  .reading-book-area {
+    gap: 8px;
+  }
+
+  .reading-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .reading-book {
+    padding: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-arrow {
+    transition: none;
+  }
+}
+
+
+/* =====================================
+   STEP 5E — IMAGE STICKER COLLECTION
+   ===================================== */
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sticker-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 85px;
+  padding: 9px;
+  border: 2px solid #f2d4e2;
+  border-radius: 15px;
+  background: #fff9fc;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.sticker-option:hover {
+  transform: translateY(-4px);
+  background: #ffe8f2;
+  border-color: #dba5c0;
+}
+
+.sticker-option img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.canvas-item.item-sticker img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.canvas-item.item-sticker img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   FLIPBOOK PREVIEW — PAGE CONTENT
+   ========================================== */
+
+.reading-page {
+  position: relative;
+  width: 650px;
+  height: 850px;
+  transform-origin: top left;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reading-page .canvas-item {
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+  cursor: default;
+}
+
+.reading-page .resize-handle {
+  display: none !important;
+}
+
+/* Give the page a 3D environment */
+.reading-page-frame {
+  position: relative;
+  perspective: 1800px;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+
+/* Temporary page that turns over */
+.flip-page-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #fff9f0;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Soft shadow over the turning paper */
+.flip-page-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: linear-gradient(
+    90deg,
+    rgba(76, 41, 56, 0.18),
+    transparent 45%,
+    rgba(76, 41, 56, 0.10)
+  );
+  opacity: 0;
+  animation: flipShadow 700ms ease-in-out forwards;
+  pointer-events: none;
+}
+
+/* Turn page from right to left */
+.flip-page-sheet.flip-forward {
+  transform-origin: left center;
+  animation: flipForward 700ms
+    cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+/* Turn page from left to right */
+.flip-page-sheet.flip-backward {
+  transform-origin: right center;
+  animation: flipBackward 700ms
+    cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+@keyframes flipForward {
+  0% {
+    transform: rotateY(0deg);
+  }
+
+  50% {
+    transform: rotateY(-90deg);
+  }
+
+  100% {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes flipBackward {
+  0% {
+    transform: rotateY(0deg);
+  }
+
+  50% {
+    transform: rotateY(90deg);
+  }
+
+  100% {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes flipShadow {
+  0%, 100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* A subtle paper edge */
+.reading-page-frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 5px;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(137, 87, 106, 0.16)
+  );
+  pointer-events: none;
+}
+
+/* Avoid animations for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  .flip-page-sheet,
+  .flip-page-sheet::after {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================
+   STEP 4 — TWO-PAGE OPEN SCRAPBOOK
+   ========================================== */
+
+.reading-book.reading-book-open {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: min(100%, 1080px);
+  max-width: 1080px;
+  min-width: 0;
+  padding: 16px;
+  gap: 0;
+  border-radius: 18px;
+  background: #e9b6ca;
+  box-shadow:
+    -8px 10px 0 #c78eaa,
+    0 25px 55px rgba(95, 52, 75, 0.22);
+  isolation: isolate;
+}
+
+/* Both scrapbook pages */
+.reading-book-open .reading-page-frame {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  aspect-ratio: 650 / 850;
+  overflow: hidden;
+  background: #fff9f0;
+  perspective: 1800px;
+  transform-style: preserve-3d;
+}
+
+/* Left page */
+.reading-book-open .reading-left-frame {
+  border-radius: 9px 1px 1px 9px;
+  box-shadow:
+    inset -18px 0 25px rgba(91, 54, 69, 0.10);
+}
+
+/* Right page */
+.reading-book-open .reading-right-frame {
+  border-radius: 1px 9px 9px 1px;
+  box-shadow:
+    inset 18px 0 25px rgba(91, 54, 69, 0.10);
+}
+
+/* Central binding */
+.reading-book-spine {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 50%;
+  width: 22px;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(95, 52, 75, 0.04),
+    rgba(95, 52, 75, 0.24) 45%,
+    rgba(255, 255, 255, 0.22) 55%,
+    rgba(95, 52, 75, 0.08)
+  );
+}
+
+/* Actual scrapbook content */
+.reading-book-open .reading-page {
+  position: relative;
+  width: 650px;
+  height: 850px;
+  transform-origin: top left;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reading-book-open .canvas-item {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.reading-book-open .resize-handle {
+  display: none !important;
+}
+
+/* Keep arrows beside the book */
+.reading-book-area {
+  width: 100%;
+  max-width: 1250px;
+  margin-inline: auto;
+  gap: 14px;
+}
+
+.reading-book-area .reading-book-open {
+  flex-shrink: 1;
+}
+
+/* Smaller screens: keep the spread visible */
+@media (max-width: 700px) {
+  .reading-book-area {
+    gap: 5px;
+  }
+
+  .reading-book.reading-book-open {
+    padding: 6px;
+    border-radius: 10px;
+  }
+
+  .reading-book-open .reading-book-spine {
+    top: 6px;
+    bottom: 6px;
+    width: 10px;
+  }
+
+  .reading-book-area .reading-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+}
+
+
+/* ==========================================
+   CLEAR EDITOR PAGE INDICATOR
+   ========================================== */
+
+#pageIndicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 175px;
+  padding: 10px 16px;
+  border: 2px solid #e9b6ca;
+  border-radius: 12px;
+  background: #fff0f6;
+  color: #945a78;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.page-navigation {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+
+/* ==========================================
+   FREE ROTATION HANDLE - FIX
+   ========================================== */
+
+#scrapbookCanvas .canvas-item {
+  overflow: visible;
+}
+
+#scrapbookCanvas .canvas-item .rotate-handle {
+  position: absolute;
+  top: -38px;
+  left: 50%;
+
+  width: 28px;
+  height: 28px;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  transform: translateX(-50%);
+
+  background: #b66b91;
+  color: #ffffff;
+
+  border: 2px solid white;
+  border-radius: 50%;
+
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1;
+
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+
+  z-index: 100;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+#scrapbookCanvas .canvas-item.selected .rotate-handle {
+  display: flex;
+}
+
+#scrapbookCanvas .canvas-item .rotate-handle:active {
+  cursor: grabbing;
+}
+
+#scrapbookCanvas .canvas-item.selected .rotate-handle::after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  width: 2px;
+  height: 12px;
+  background: #b66b91;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   STEP 5 - REALISTIC BOOK PAGE FLIP
+   ========================================== */
+
+.reading-book.reading-book-open {
+  position: relative;
+  perspective: 2200px;
+  overflow: visible;
+}
+
+.reading-flip-sheet {
+  position: absolute;
+  z-index: 20;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.reading-flip-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff9f0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.reading-flip-front {
+  box-shadow: 4px 3px 16px rgba(67, 35, 50, 0.16);
+}
+
+.reading-flip-back {
+  transform: rotateY(180deg);
+  box-shadow: -4px 3px 16px rgba(67, 35, 50, 0.16);
+}
+
+.reading-flip-face .reading-page {
+  width: 650px;
+  height: 850px;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.reading-flip-face .rotate-handle,
+.reading-flip-face .resize-handle {
+  display: none !important;
+}
+
+.reading-book-open.is-flipping .reading-book-spine {
+  z-index: 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-flip-sheet {
+    will-change: auto;
+  }
+}
+
+
+/* ==========================================
+   DRAGGABLE LAYERS
+   ========================================== */
+
+.layer-draggable {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: grab;
+  user-select: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.layer-draggable:active {
+  cursor: grabbing;
+}
+
+.layer-draggable.dragging {
+  opacity: 0.4;
+}
+
+.layer-draggable.drag-over {
+  border: 2px dashed #b66b91;
+  background: #fff0f6;
+}
+
+.layer-draggable:hover {
+  border-color: #d69ab7;
+}
+
+.layer-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 21px;
+  color: #b66b91;
+  line-height: 1;
+  cursor: grab;
+}
+
+.layer-drag-handle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.layer-label {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ========================================
+   KAWAII PIXEL GAME THEME
+   ======================================== */
+
+
+:root {
+  /* Pixel game color palette */
+  --pixel-cream: #fff8fc;
+  --pixel-white: #ffffff;
+
+  --pixel-pink: #f7cce7;
+  --pixel-pink-light: #fff0f8;
+  --pixel-pink-dark: #e8a9cf;
+
+  --pixel-lavender: #ddc5f0;
+  --pixel-lavender-light: #f1e7ff;
+
+  --pixel-purple: #a77cb9;
+  --pixel-purple-light: #c8a9d8;
+
+  --pixel-dark: #66517c;
+  --pixel-shadow: #8f69a8;
+
+  /* Game typography */
+  --font-pixel: "Pixelify Sans", sans-serif;
+  --font-retro: "Press Start 2P", monospace;
+
+  /* Pixel borders */
+  --pixel-border-width: 3px;
+  --pixel-shadow-offset: 5px;
+}
+
+.kawaii-home {
+  font-family: var(--font-pixel);
+  background: linear-gradient(
+    135deg,
+    #fff3fa,
+    #f1e7ff
+  );
+}
+
+.kawaii-home h1,
+.kawaii-home h2,
+.kawaii-home h3,
+.kawaii-home button {
+  font-family: var(--font-pixel);
+}
+
+/* Pixel-style main game window */
+.kawaii-home .game-menu-window {
+  border: 4px solid var(--pixel-purple);
+  border-radius: 0;
+  box-shadow:
+    8px 8px 0 var(--pixel-shadow),
+    14px 14px 0 rgba(167, 124, 185, 0.16);
+  overflow: hidden;
+}
+
+/* Game title bar */
+.kawaii-home .game-window-bar {
+  background: var(--pixel-lavender);
+  border-bottom: 4px solid var(--pixel-purple);
+}
+
+/* Retro buttons */
+.kawaii-home .game-btn {
+  border-radius: 0;
+  border: 3px solid var(--pixel-dark);
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.kawaii-home .game-btn-primary {
+  background: #cf9adf;
+  color: white;
+  box-shadow: 5px 5px 0 #8f69a8;
+}
+
+.kawaii-home .game-btn-secondary {
+  background: #fff2fc;
+  color: var(--pixel-dark);
+  box-shadow: 5px 5px 0 #c8a9d8;
+}
+
+.kawaii-home .game-btn:hover {
+  transform: translate(-2px, -2px);
+}
+
+.kawaii-home .game-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--pixel-shadow);
+}
+
+/* Pixelated feature cards */
+.kawaii-home .kawaii-feature-card {
+  border: 3px solid var(--pixel-purple);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 #ddc5f0;
+}
+
+/* Pixelated scrapbook cover */
+.kawaii-home .game-book-cover {
+  border-radius: 0;
+  border: 4px solid var(--pixel-purple);
+  box-shadow: 6px 6px 0 #b28ac8;
+}
+
+/* Pixel art images */
+.pixel-art,
+.pixel-art img {
+  image-rendering: pixelated;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .kawaii-home .game-btn {
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   PIXEL GAME HOMEPAGE — PHASE 1
+   ========================================== */
+
+/* 1. Main game window */
+
+.kawaii-home .game-menu-window {
+  border: 4px solid var(--pixel-dark);
+  border-radius: 0;
+  background: var(--pixel-cream);
+
+  box-shadow:
+    6px 6px 0 var(--pixel-purple),
+    12px 12px 0 var(--pixel-lavender);
+}
+
+/* 2. Retro game title bar */
+
+.kawaii-home .game-window-bar {
+  min-height: 52px;
+  padding: 10px 20px;
+  background: var(--pixel-lavender);
+  border-bottom: 4px solid var(--pixel-dark);
+}
+
+.kawaii-home .game-window-dots span {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--pixel-dark);
+  border-radius: 0;
+  background: #f4a7c8;
+}
+
+.kawaii-home .game-window-dots span:nth-child(2) {
+  background: #ffe6a8;
+}
+
+.kawaii-home .game-window-dots span:nth-child(3) {
+  background: #c6e7b6;
+}
+
+.kawaii-home .game-window-label {
+  color: var(--pixel-dark);
+  font-family: var(--font-retro);
+  font-size: 9px;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+.kawaii-home .game-window-star {
+  color: var(--pixel-dark);
+  font-size: 22px;
+}
+
+/* 3. Game screen background */
+
+.kawaii-home .game-menu-content {
+  background-color: #fff8fc;
+  background-image:
+    linear-gradient(
+      rgba(167, 124, 185, 0.09) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(167, 124, 185, 0.09) 1px,
+      transparent 1px
+    );
+
+  background-size: 24px 24px;
+}
+
+/* 4. Retro status label */
+
+.kawaii-home .game-status {
+  border: 2px solid var(--pixel-purple);
+  border-radius: 0;
+  background: #fff;
+  color: var(--pixel-dark);
+  box-shadow: 3px 3px 0 var(--pixel-lavender);
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.kawaii-home .game-status-dot {
+  border-radius: 0;
+  background: #9fcf9a;
+  box-shadow: 2px 2px 0 #719f70;
+}
+
+/* 5. Pixel game title */
+
+.kawaii-home #heroTitle {
+  font-family: var(--font-pixel);
+  font-size: clamp(48px, 6vw, 82px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--pixel-dark);
+
+  text-shadow:
+    4px 4px 0 #e4c9f2;
+}
+
+.kawaii-home #heroTitle span {
+  color: #d68bbd;
+}
+
+.kawaii-home .game-eyebrow {
+  color: #bb79aa;
+  font-family: var(--font-pixel);
+  font-size: 22px;
+}
+
+.kawaii-home .game-description {
+  color: #766583;
+  font-family: var(--font-pixel);
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+/* 6. Pixel game buttons */
+
+.kawaii-home .game-btn {
+  min-height: 58px;
+  padding: 13px 22px;
+  border: 3px solid var(--pixel-dark);
+  border-radius: 0;
+
+  font-family: var(--font-pixel);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+
+  transition:
+    transform 0.15s steps(2, end),
+    box-shadow 0.15s steps(2, end),
+    background 0.15s ease;
+}
+
+.kawaii-home .game-btn-primary {
+  background: #d6a1dc;
+  color: #fff;
+  box-shadow: 5px 5px 0 var(--pixel-shadow);
+}
+
+.kawaii-home .game-btn-secondary {
+  background: #fff0f8;
+  color: var(--pixel-dark);
+  box-shadow: 5px 5px 0 #c8a9d8;
+}
+
+.kawaii-home .game-btn-primary:hover {
+  background: #c88bd0;
+  box-shadow: 5px 5px 0 var(--pixel-shadow);
+  transform: translate(-2px, -2px);
+}
+
+.kawaii-home .game-btn-secondary:hover {
+  background: #f8dff0;
+  box-shadow: 5px 5px 0 #c8a9d8;
+  transform: translate(-2px, -2px);
+}
+
+.kawaii-home .game-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--pixel-shadow);
+}
+
+.kawaii-home .game-btn:focus-visible {
+  outline: 3px dashed var(--pixel-dark);
+  outline-offset: 6px;
+}
+
+/* 7. Pixel-art scrapbook */
+
+.kawaii-home .game-book-cover {
+  border: 5px solid var(--pixel-dark);
+  border-radius: 0;
+
+  background-color: #f7b9d7;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.22) 50%,
+      transparent 50%
+    );
+
+  background-size: 20px 20px;
+
+  box-shadow:
+    7px 7px 0 #b58ac7,
+    13px 13px 0 #e4c8ee;
+}
+
+.kawaii-home .game-book-cover::after {
+  border: 2px dashed #fff7fc;
+  border-radius: 0;
+}
+
+.kawaii-home .game-book-spine {
+  border: 3px solid var(--pixel-dark);
+  border-radius: 0;
+  background: #d98dbb;
+}
+
+.kawaii-home .game-book-tape {
+  background: #fff0b8;
+  border: 2px solid #d8b77b;
+  opacity: 1;
+}
+
+/* 8. Pixel-style illustration backdrop */
+
+.kawaii-home .game-menu-art::before {
+  border-radius: 0;
+  border: 4px solid #e8c9f0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #fbe0ed 0 20px,
+      #f5d2e9 20px 40px
+    );
+
+  box-shadow: 8px 8px 0 #e4c6ed;
+}
+
+/* 9. Pixel feature cards */
+
+.kawaii-home .kawaii-feature-card {
+  border: 3px solid var(--pixel-dark);
+  border-radius: 0;
+  background: #fff9fd;
+  box-shadow: 6px 6px 0 var(--pixel-lavender);
+}
+
+.kawaii-home .kawaii-feature-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--pixel-lavender);
+}
+
+/* 10. Small-screen adjustments */
+
+@media (max-width: 600px) {
+  .kawaii-home .game-window-label {
+    font-size: 7px;
+  }
+
+  .kawaii-home #heroTitle {
+    font-size: clamp(42px, 11vw, 62px);
+  }
+
+  .kawaii-home .game-description {
+    font-size: 17px;
+  }
+
+  .kawaii-home .game-btn {
+    font-size: 17px;
+    padding: 12px 16px;
+  }
+}
+
+/* 11. Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .kawaii-home .game-btn,
+  .kawaii-home .kawaii-feature-card {
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   PIXEL GAME — PREVIEW LAYOUT MATCH
+   ========================================== */
+
+/* Center the game window */
+.kawaii-home .kawaii-game-hero {
+  width: min(960px, calc(100% - 40px));
+  padding: 50px 0 75px;
+}
+
+/* Main retro window */
+.kawaii-home .game-menu-window {
+  border: 3px solid #66517c;
+  border-radius: 0;
+  background: #fff7fc;
+  box-shadow: 7px 7px 0 #c9a8df;
+}
+
+/* Two-column game menu */
+.kawaii-home .game-menu-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 25px;
+  min-height: 440px;
+  padding: 38px 42px;
+}
+
+/* Left menu content */
+.kawaii-home .game-menu-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Heading */
+.kawaii-home #heroTitle {
+  margin: 0 0 18px;
+  font-family: var(--font-pixel);
+  font-size: clamp(43px, 5vw, 64px);
+  line-height: 1.05;
+  color: #66517c;
+  text-shadow: 3px 3px 0 #e4c9f2;
+}
+
+.kawaii-home #heroTitle span {
+  display: block;
+  color: #d68bbd;
+}
+
+/* Description */
+.kawaii-home .game-description {
+  max-width: 320px;
+  margin-bottom: 25px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* Stacked game buttons */
+.kawaii-home .game-menu-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 13px;
+  width: min(100%, 260px);
+}
+
+.kawaii-home .game-menu-buttons .game-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  font-size: 17px;
+  white-space: normal;
+}
+
+/* Right illustration area */
+.kawaii-home .game-menu-art {
+  width: 100%;
+  min-width: 0;
+  min-height: 380px;
+}
+
+/* Smaller illustration backdrop */
+.kawaii-home .game-menu-art::before {
+  width: 310px;
+  height: 310px;
+  max-width: 90%;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .kawaii-home .game-menu-content {
+    grid-template-columns: 1fr;
+    padding: 32px 20px;
+    gap: 12px;
+  }
+
+  .kawaii-home .game-menu-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .kawaii-home .game-menu-buttons {
+    width: min(100%, 300px);
+  }
+
+  .kawaii-home .game-menu-art {
+    min-height: 320px;
+  }
+
+  .kawaii-home .game-scrapbook {
+    scale: 0.8;
+  }
+}
+
+
+/* ==========================================
+   PIXEL GAME — PREVIEW LAYOUT MATCH
+   ========================================== */
+
+/* Center the game window */
+.kawaii-home .kawaii-game-hero {
+  width: min(960px, calc(100% - 40px));
+  padding: 50px 0 75px;
+}
+
+/* Main retro window */
+.kawaii-home .game-menu-window {
+  border: 3px solid #66517c;
+  border-radius: 0;
+  background: #fff7fc;
+  box-shadow: 7px 7px 0 #c9a8df;
+}
+
+/* Two-column game menu */
+.kawaii-home .game-menu-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 25px;
+  min-height: 440px;
+  padding: 38px 42px;
+}
+
+/* Left menu content */
+.kawaii-home .game-menu-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Heading */
+.kawaii-home #heroTitle {
+  margin: 0 0 18px;
+  font-family: var(--font-pixel);
+  font-size: clamp(43px, 5vw, 64px);
+  line-height: 1.05;
+  color: #66517c;
+  text-shadow: 3px 3px 0 #e4c9f2;
+}
+
+.kawaii-home #heroTitle span {
+  display: block;
+  color: #d68bbd;
+}
+
+/* Description */
+.kawaii-home .game-description {
+  max-width: 320px;
+  margin-bottom: 25px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* Stacked game buttons */
+.kawaii-home .game-menu-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 13px;
+  width: min(100%, 260px);
+}
+
+.kawaii-home .game-menu-buttons .game-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  font-size: 17px;
+  white-space: normal;
+}
+
+/* Right illustration area */
+.kawaii-home .game-menu-art {
+  width: 100%;
+  min-width: 0;
+  min-height: 380px;
+}
+
+/* Smaller illustration backdrop */
+.kawaii-home .game-menu-art::before {
+  width: 310px;
+  height: 310px;
+  max-width: 90%;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .kawaii-home .game-menu-content {
+    grid-template-columns: 1fr;
+    padding: 32px 20px;
+    gap: 12px;
+  }
+
+  .kawaii-home .game-menu-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .kawaii-home .game-menu-buttons {
+    width: min(100%, 300px);
+  }
+
+  .kawaii-home .game-menu-art {
+    min-height: 320px;
+  }
+
+  .kawaii-home .game-scrapbook {
+    scale: 0.8;
+  }
+}
+
+/* Make both game buttons consistent */
+.kawaii-home .game-menu-buttons .game-btn {
+  border-radius: 0 !important;
+  border: 3px solid #66517c;
+  min-height: 56px;
+  box-shadow: 5px 5px 0 #c8a9d8;
+}
+
+/* Improve spacing between menu elements */
+.kawaii-home .game-menu-copy {
+  gap: 0;
+}
+
+.kawaii-home .game-status {
+  margin-bottom: 25px;
+}
+
+.kawaii-home .game-eyebrow {
+  margin-bottom: 14px;
+}
+
+.kawaii-home #heroTitle {
+  margin-bottom: 22px;
+}
+
+.kawaii-home .game-description {
+  margin-bottom: 28px;
+}
+
+/* Improve the notebook's background frame */
+.kawaii-home .game-menu-art {
+  min-height: 390px;
+}
+
+.kawaii-home .pixel-scrapbook-art {
+  animation: pixelFloat 3s steps(4, end) infinite;
+}
+
+@keyframes pixelFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Reduce animation for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .kawaii-home .pixel-scrapbook-art {
+    animation: none;
+  }
+}
+
+.kawaii-home .game-scrapbook.pixel-scrapbook-art {
+  width: 380px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 320 / 420;
+
+  scale: 1;
+  transform: none;
+  transform-origin: center;
+}
+
+.kawaii-home .pixel-scrapbook-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Responsive scrapbook size */
+@media (max-width: 760px) {
+  .kawaii-home .game-scrapbook.pixel-scrapbook-art {
+    width: 280px;
+    max-width: 100%;
+    scale: 1;
+  }
+}
+
+
+/* ==========================================
+   MY SCRAPBOOKS — PIXEL GAME COLLECTION
+   ========================================== */
+
+/* Main library screen */
+.library-view {
+  background-color: #fff5fb;
+  background-image:
+    linear-gradient(
+      rgba(167, 124, 185, 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(167, 124, 185, 0.07) 1px,
+      transparent 1px
+    );
+  background-size: 26px 26px;
+}
+
+/* Collection heading */
+.library-view .page-title {
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  color: #66517c;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-shadow: 4px 4px 0 #e5c9f2;
+}
+
+.library-view .page-title em {
+  color: #d68bbd;
+  font-style: normal;
+}
+
+.library-view .page-subtitle {
+  color: #806c90;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 19px;
+}
+
+/* Toolbar */
+.library-view .library-toolbar {
+  padding: 16px 20px;
+  border: 3px solid #66517c;
+  border-radius: 0;
+  background: #fffafd;
+  box-shadow: 5px 5px 0 #ddc5f0;
+}
+
+.library-view .library-count,
+.library-view .sort-control {
+  color: #66517c;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 16px;
+}
+
+.library-view .sort-control select {
+  border: 2px solid #a77cb9;
+  border-radius: 0;
+  background: #fff0f8;
+  color: #66517c;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 15px;
+}
+
+/* Pixel collection shelf */
+.library-view #scrapbookGrid {
+  position: relative;
+  padding: 30px;
+  gap: 28px;
+
+  border: 4px solid #66517c;
+  border-radius: 0;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 322px,
+      #c9a4d9 322px,
+      #c9a4d9 328px,
+      #e7c8ef 328px,
+      #e7c8ef 340px,
+      transparent 340px,
+      transparent 350px
+    ),
+    #fceaf6;
+
+  box-shadow: 8px 8px 0 #c8a9d8;
+}
+
+/* Individual scrapbook save card */
+.library-view .scrapbook-card {
+  min-width: 0;
+  padding: 12px;
+
+  border: 3px solid #66517c;
+  border-radius: 0;
+  background: #fffafd;
+  overflow: hidden;
+
+  box-shadow: 5px 5px 0 #c8a9d8;
+
+  transition:
+    transform 0.15s steps(2, end),
+    box-shadow 0.15s steps(2, end);
+}
+
+.library-view .scrapbook-card:hover {
+  transform: translate(-3px, -3px) rotate(0);
+  box-shadow: 8px 8px 0 #a77cb9;
+}
+
+/* Scrapbook cover */
+.library-view .scrapbook-card-cover {
+  position: relative;
+  min-height: 260px;
+  margin: 0;
+  padding: 25px;
+
+  border: 3px solid #66517c;
+  border-radius: 0;
+  overflow: hidden;
+
+  background: #f7cbe5;
+  box-shadow: inset 9px 0 0 #d98dbb;
+}
+
+/* Alternate cover colors */
+.library-view .scrapbook-card:nth-child(4n + 2)
+.scrapbook-card-cover {
+  background: #ddc5f0;
+  box-shadow: inset 9px 0 0 #a77cb9;
+}
+
+.library-view .scrapbook-card:nth-child(4n + 3)
+.scrapbook-card-cover {
+  background: #dcebcf;
+  box-shadow: inset 9px 0 0 #a5c198;
+}
+
+.library-view .scrapbook-card:nth-child(4n + 4)
+.scrapbook-card-cover {
+  background: #ffe2c7;
+  box-shadow: inset 9px 0 0 #e8b58f;
+}
+
+/* Pixel decorations */
+.library-view .scrapbook-card-cover::before {
+  content: "✿";
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  z-index: 2;
+  color: #fffafd;
+  font-family: var(--font-pixel, sans-serif);
+  font-size: 30px;
+}
+
+.library-view .scrapbook-card-cover::after {
+  content: "♥";
+  position: absolute;
+  bottom: 12px;
+  left: 20px;
+  z-index: 2;
+  color: #fffafd;
+  font-family: var(--font-pixel, sans-serif);
+  font-size: 24px;
+}
+
+/* Book title */
+.library-view .cover-title {
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: clamp(25px, 2.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: #66517c;
+  text-shadow: 2px 2px 0 #fffafd;
+}
+
+.library-view .cover-eyebrow,
+.library-view .cover-footer {
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #66517c;
+}
+
+/* Scrapbook information */
+.library-view .scrapbook-card-info {
+  padding: 16px 3px 3px;
+  background: #fffafd;
+}
+
+.library-view .card-title {
+  color: #66517c;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.library-view .card-date,
+.library-view .card-page-count {
+  color: #927ca1;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 13px;
+}
+
+/* Open and delete buttons */
+.library-view .card-open-btn,
+.library-view .card-delete-btn {
+  width: 38px;
+  height: 38px;
+
+  border: 2px solid #66517c;
+  border-radius: 0;
+  background: #f9e5f4;
+  color: #66517c;
+
+  box-shadow: 3px 3px 0 #c8a9d8;
+}
+
+.library-view .card-open-btn:hover {
+  background: #ddc5f0;
+  color: #66517c;
+}
+
+.library-view .card-delete-btn:hover {
+  background: #ffd9e1;
+  color: #a54c69;
+}
+
+.library-view .card-open-btn:active,
+.library-view .card-delete-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #c8a9d8;
+}
+
+/* Empty collection screen */
+.library-view .library-empty {
+  border: 3px dashed #a77cb9;
+  background: #fffafd;
+  padding: 40px 25px;
+}
+
+.library-view .library-empty h2 {
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  color: #66517c;
+}
+
+.library-view .library-empty p {
+  color: #806c90;
+}
+
+/* Mobile and tablet layout */
+@media (max-width: 768px) {
+  .library-view #scrapbookGrid {
+    padding: 20px 14px;
+    gap: 18px;
+  }
+
+  .library-view .scrapbook-card-cover {
+    min-height: 220px;
+  }
+
+  .library-view .library-toolbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .library-view #scrapbookGrid {
+    padding: 15px;
+    gap: 20px;
+  }
+
+  .library-view .scrapbook-card-cover {
+    min-height: 230px;
+  }
+
+  .library-view .cover-title {
+    font-size: 29px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .library-view .scrapbook-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   PIXEL CRAFTING STUDIO — PHASE 1
+   Editor visual redesign
+   ========================================== */
+
+/* 1. Editor background */
+.editor-view {
+  background: #fff3fa;
+  color: #66517c;
+}
+
+/* 2. Top game toolbar */
+.editor-view .editor-topbar {
+  min-height: 82px;
+  padding: 12px 22px;
+  background: #fff9fd;
+  border-bottom: 3px solid #66517c;
+  box-shadow: 0 4px 0 #e7c9ef;
+  position: relative;
+  z-index: 5;
+}
+
+.editor-view .editor-project-label {
+  color: #a77cb9;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.editor-view .editor-project-title {
+  color: #66517c;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.editor-view .save-status {
+  color: #6e9875;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 15px;
+}
+
+/* 3. Pixel buttons in top toolbar */
+.editor-view .editor-topbar .btn {
+  border: 2px solid #66517c;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #c8a9d8;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.editor-view .editor-topbar .btn-primary {
+  background: #d8a2ce;
+  color: #fff;
+}
+
+.editor-view .editor-topbar .btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #a77cb9;
+}
+
+/* 4. Left tool inventory */
+.editor-view .editor-sidebar {
+  width: 100px;
+  background: #fce8f4;
+  border-right: 3px solid #66517c;
+}
+
+.editor-view .sidebar-heading {
+  color: #66517c;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 12px;
+}
+
+.editor-view .tool-buttons {
+  gap: 10px;
+  padding: 0 9px;
+}
+
+.editor-view .tool-button {
+  min-height: 72px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #806c90;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.editor-view .tool-button:hover {
+  border-color: #a77cb9;
+  background: #fff8fc;
+  color: #66517c;
+}
+
+.editor-view .tool-button.active {
+  border-color: #66517c;
+  background: #f7cce7;
+  color: #66517c;
+  box-shadow: 3px 3px 0 #c8a9d8;
+}
+
+/* 5. Editing options panel */
+.editor-view .editor-options {
+  width: 280px;
+  padding: 24px 18px;
+  background: #fffafd;
+  border-right: 3px solid #66517c;
+}
+
+.editor-view .options-header h2 {
+  color: #66517c;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.editor-view .panel-description {
+  color: #806c90;
+  font-size: 13px;
+}
+
+.editor-view .field-label {
+  color: #806c90;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 14px;
+}
+
+/* 6. Pixel upload box */
+.editor-view .upload-area {
+  min-height: 155px;
+  border: 3px dashed #a77cb9;
+  border-radius: 0;
+  background: #fff0f8;
+  color: #66517c;
+}
+
+.editor-view .upload-area:hover {
+  background: #f7cce7;
+  border-color: #66517c;
+}
+
+.editor-view .upload-area strong {
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 18px;
+}
+
+/* 7. Options and stickers */
+.editor-view .photo-style,
+.editor-view .paper-option,
+.editor-view .sticker-option,
+.editor-view .layer-item {
+  border: 2px solid #d8bfdc;
+  border-radius: 0;
+  background-color: #fffafd;
+}
+
+.editor-view .photo-style.active,
+.editor-view .paper-option.active,
+.editor-view .layer-item.active {
+  border-color: #66517c;
+  background-color: #f7cce7;
+  box-shadow: 3px 3px 0 #c8a9d8;
+}
+
+.editor-view .sticker-option:hover {
+  border-color: #66517c;
+  background-color: #f7cce7;
+  box-shadow: 3px 3px 0 #c8a9d8;
+}
+
+/* 8. Pixel crafting desk */
+.editor-view .canvas-workspace {
+  background-color: #fce4f1;
+  background-image:
+    radial-gradient(#dfb0cd 1.2px, transparent 1.2px),
+    linear-gradient(135deg, #fff1f8, #f8ddec 65%, #eee2ff);
+  background-size: 26px 26px, 100% 100%;
+}
+
+.editor-view .canvas-workspace::before {
+  content: "✿ PIXEL CRAFTING STUDIO ✿";
+  color: #a77cb9;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+
+/* 9. Canvas toolbar */
+.editor-view .canvas-toolbar {
+  min-height: 60px;
+  background: #fffafd;
+  border-bottom: 3px solid #66517c;
+}
+
+.editor-view .workspace-label {
+  color: #a77cb9;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 13px;
+}
+
+.editor-view .zoom-label {
+  color: #66517c;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 16px;
+}
+
+/* 10. Pixel-style canvas frame */
+.editor-view #scrapbookCanvas {
+  border: 8px solid #fffafd;
+  box-shadow:
+    0 0 0 3px #66517c,
+    8px 8px 0 #c8a9d8;
+}
+
+/* 11. Bottom page controls */
+.editor-view .editor-bottom-bar {
+  min-height: 74px;
+  padding: 12px 22px;
+  background: #fffafd;
+  border-top: 3px solid #66517c;
+}
+
+.editor-view .page-navigation span {
+  color: #66517c;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 16px;
+}
+
+.editor-view .editor-bottom-bar .btn {
+  border: 2px solid #66517c;
+  border-radius: 0;
+  font-family: var(--font-pixel, "Pixelify Sans", sans-serif);
+  font-size: 16px;
+  box-shadow: 3px 3px 0 #c8a9d8;
+}
+
+.editor-view .editor-bottom-bar .btn-primary {
+  background: #d8a2ce;
+  color: white;
+}
+
+/* 12. Responsive adjustments */
+@media (max-width: 900px) {
+  .editor-view .editor-options {
+    width: 240px;
+  }
+
+  .editor-view .editor-sidebar {
+    width: 82px;
+  }
+
+  .editor-view .editor-topbar,
+  .editor-view .editor-bottom-bar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editor-view .tool-button,
+  .editor-view .editor-topbar .btn {
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   PIXEL CRAFTING STUDIO — PHASE 2
+   Tool inventory and panel polish
+   ========================================== */
+
+/* Tool inventory */
+.editor-view .editor-sidebar {
+  padding-top: 8px;
+}
+
+.editor-view .tool-buttons {
+  gap: 12px;
+}
+
+.editor-view .tool-button {
+  position: relative;
+  gap: 8px;
+  padding: 12px 5px;
+  min-height: 78px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.editor-view .tool-button svg {
+  width: 25px;
+  height: 25px;
+}
+
+.editor-view .tool-button:hover:not(.active) {
+  background: #fff9fd;
+  border-color: #a77cb9;
+  transform: translateY(-2px);
+}
+
+.editor-view .tool-button.active {
+  background: #f7cce7;
+  border: 2px solid #66517c;
+  box-shadow: 4px 4px 0 #c8a9d8;
+}
+
+/* Options panel headings */
+.editor-view .options-header {
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 2px dashed #d8bfdc;
+}
+
+.editor-view .panel-description {
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.editor-view .panel-divider {
+  border-bottom: 2px dashed #d8bfdc;
+}
+
+.editor-view .panel-divider span {
+  color: #a77cb9;
+  font-family: var(--font-pixel, sans-serif);
+  font-size: 14px;
+  letter-spacing: 0.03em;
+}
+
+
+/* ==========================================
+   PHASE 2 — CRAFTING OPTIONS
+   ========================================== */
+
+/* Photo style cards */
+.editor-view .photo-style-grid {
+  gap: 10px;
+}
+
+.editor-view .photo-style {
+  min-width: 0;
+  padding: 12px 5px;
+  border: 2px solid #d8bfdc;
+  border-radius: 0;
+  background: #fffafd;
+  color: #66517c;
+  font-family: var(--font-pixel, sans-serif);
+  font-size: 13px;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.editor-view .photo-style:hover {
+  background: #fff0f8;
+  border-color: #a77cb9;
+  transform: translateY(-2px);
+}
+
+.editor-view .photo-style.active {
+  background: #f7cce7;
+  border-color: #66517c;
+  box-shadow: 3px 3px 0 #c8a9d8;
+}
+
+/* Sticker inventory */
+.editor-view .sticker-grid {
+  gap: 10px;
+}
+
+.editor-view .sticker-option {
+  min-width: 0;
+  height: 54px;
+  padding: 5px;
+  border: 2px solid #d8bfdc;
+  border-radius: 0;
+  background: #fffafd;
+  font-size: 26px;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.editor-view .sticker-option:hover {
+  background: #f7cce7;
+  border-color: #66517c;
+  transform: translateY(-3px) rotate(0);
+  box-shadow: 3px 3px 0 #c8a9d8;
+}
+
+/* Paper swatches */
+.editor-view .paper-grid {
+  gap: 12px;
+}
+
+.editor-view .paper-option {
+  min-width: 0;
+  height: 65px;
+  border: 3px solid #d8bfdc;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #ead7f5;
+}
+
+.editor-view .paper-option:hover {
+  border-color: #a77cb9;
+  transform: translateY(-2px);
+}
+
+.editor-view .paper-option.active {
+  border-color: #66517c;
+  box-shadow: 4px 4px 0 #a77cb9;
+}
+
+/* Layer inventory */
+.editor-view .layers-list {
+  gap: 10px;
+}
+
+.editor-view .layer-item {
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid #d8bfdc;
+  border-radius: 0;
+  background: #fffafd;
+  color: #66517c;
+  font-family: var(--font-pixel, sans-serif);
+  font-size: 15px;
+}
+
+.editor-view .layer-item:hover {
+  border-color: #a77cb9;
+  background: #fff0f8;
+}
+
+.editor-view .layer-item.active {
+  border-color: #66517c;
+  background: #f7cce7;
+  box-shadow: 3px 3px 0 #c8a9d8;
+}
+
+
+/* ==========================================
+   PHASE 2 — INPUTS AND BUTTONS
+   ========================================== */
+
+/* Editor form fields */
+.editor-view .form-input,
+.editor-view .form-textarea,
+.editor-view .form-select {
+  border: 2px solid #d8bfdc;
+  border-radius: 0;
+  background: #fffafd;
+  color: #66517c;
+  padding: 12px;
+}
+
+.editor-view .form-input:focus,
+.editor-view .form-textarea:focus,
+.editor-view .form-select:focus {
+  border-color: #66517c;
+  outline: 2px solid #ead7f5;
+  outline-offset: 2px;
+}
+
+/* Standard editor buttons */
+.editor-view .editor-options .btn {
+  border-radius: 0;
+  border: 2px solid #66517c;
+  font-family: var(--font-pixel, sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #c8a9d8;
+}
+
+.editor-view .editor-options .btn-primary {
+  background: #d8a2ce;
+  color: #ffffff;
+}
+
+.editor-view .editor-options .btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #a77cb9;
+}
+
+/* Pixel-style small icon buttons */
+.editor-view .editor-topbar .icon-button,
+.editor-view .canvas-toolbar .icon-button,
+.editor-view .editor-bottom-bar .icon-button {
+  border: 2px solid #d8bfdc;
+  border-radius: 0;
+  background: #fffafd;
+  color: #66517c;
+}
+
+.editor-view .editor-topbar .icon-button:hover,
+.editor-view .canvas-toolbar .icon-button:hover,
+.editor-view .editor-bottom-bar .icon-button:hover {
+  border-color: #66517c;
+  background: #f7cce7;
+}
+
+/* Maintain accessible keyboard focus */
+.editor-view button:focus-visible,
+.editor-view input:focus-visible,
+.editor-view textarea:focus-visible,
+.editor-view select:focus-visible {
+  outline: 3px solid #a77cb9;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   PHASE 2 — CANVAS AND PAGE CONTROLS
+   ========================================== */
+
+/* Canvas toolbar */
+.editor-view .canvas-toolbar {
+  gap: 12px;
+  padding: 10px 18px;
+}
+
+.editor-view .canvas-toolbar-right {
+  gap: 9px;
+}
+
+/* Zoom display */
+.editor-view .zoom-label {
+  min-width: 48px;
+  padding: 5px 3px;
+  color: #66517c;
+  font-family: var(--font-pixel, sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Page navigation */
+.editor-view .page-navigation {
+  gap: 12px;
+}
+
+/* Current page indicator */
+.editor-view #pageIndicator {
+  min-width: 170px;
+  padding: 10px 16px;
+  border: 2px solid #66517c;
+  border-radius: 0;
+  background: #fff0f8;
+  color: #66517c;
+  font-family: var(--font-pixel, sans-serif);
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #c8a9d8;
+}
+
+/* Bottom actions */
+.editor-view .page-actions {
+  gap: 14px;
+}
+
+/* Don't animate disabled buttons */
+.editor-view button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .editor-view .tool-button,
+  .editor-view .photo-style,
+  .editor-view .sticker-option,
+  .editor-view .paper-option,
+  .editor-view .editor-options .btn {
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   PIXEL CRAFTING STUDIO — FONT CONSISTENCY FIX
+   ========================================== */
+
+/* Set the editor's default font */
+#editorView {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Editor headings, labels, buttons and controls */
+#editorView h1,
+#editorView h2,
+#editorView h3,
+#editorView h4,
+#editorView p,
+#editorView span,
+#editorView label,
+#editorView button,
+#editorView input,
+#editorView textarea,
+#editorView select,
+#editorView small {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Make headings more distinctly pixelated */
+#editorView .editor-project-title,
+#editorView .options-header h2 {
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Readable pixel text in panels */
+#editorView .panel-description,
+#editorView .field-label,
+#editorView .tool-button,
+#editorView .photo-style,
+#editorView .layer-item {
+  font-family: "Pixelify Sans", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Pixel font for canvas controls and page navigation */
+#editorView .canvas-toolbar,
+#editorView .editor-bottom-bar,
+#editorView #pageIndicator,
+#editorView .save-status {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+
+/* ==========================================
+   GLOBAL PIXEL FONT CONSISTENCY
+   ========================================== */
+
+/* Main website text */
+body {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Navigation */
+.site-header,
+.site-header .brand-name,
+.site-header .nav-link,
+.site-header .btn {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Main page headings */
+.home-view h1,
+.home-view h2,
+.home-view h3,
+.library-view h1,
+.library-view h2,
+.library-view h3,
+.reading-view h1,
+.reading-view h2 {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Library and reading controls */
+.library-view button,
+.library-view select,
+.library-view label,
+.reading-view button,
+.reading-view .reading-bottom {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Popup windows */
+.modal,
+.modal input,
+.modal textarea,
+.modal button {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+
+/* ==========================================
+   HOMEPAGE — FINAL PIXEL FONT FIX
+   ========================================== */
+
+/* Features section main heading */
+.kawaii-home .kawaii-section-heading h2 {
+  font-family: "Pixelify Sans", sans-serif !important;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Feature card headings */
+.kawaii-home .kawaii-feature-card h3 {
+  font-family: "Pixelify Sans", sans-serif !important;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Bottom pink section heading */
+.kawaii-home .kawaii-end-card h2 {
+  font-family: "Pixelify Sans", sans-serif !important;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Footer brand text */
+.site-footer .brand-name,
+.site-footer .footer-brand {
+  font-family: "Pixelify Sans", sans-serif !important;
+}
+
+
+/* ==========================================
+   PIXEL SCRAPBOOK READER — PHASE 3
+   Pastel reading screen
+   ========================================== */
+
+/* Reading screen background */
+#readingView {
+  font-family: "Pixelify Sans", sans-serif;
+  color: #66517c;
+
+  background-color: #fff4fb;
+  background-image:
+    linear-gradient(
+      rgba(167, 124, 185, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(167, 124, 185, 0.06) 1px,
+      transparent 1px
+    );
+  background-size: 26px 26px;
+}
+
+/* Reading interface typography */
+#readingView h1,
+#readingView h2,
+#readingView h3,
+#readingView p,
+#readingView button,
+#readingView label,
+#readingView select {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Preserve custom fonts inside scrapbook pages */
+#readingView .page-content,
+#readingView .page-content * {
+  font-family: inherit;
+}
+
+
+/* ==========================================
+   PHASE 3 — READING TOOLBAR
+   ========================================== */
+
+#readingView .reading-topbar {
+  background: #fff9fd;
+  border-bottom: 3px solid #66517c;
+  box-shadow: 0 4px 0 #e7c9ef;
+}
+
+#readingView .reading-topbar h1,
+#readingView .reading-title {
+  color: #66517c;
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Toolbar buttons */
+#readingView .reading-topbar button {
+  border: 2px solid #66517c;
+  border-radius: 0;
+  background: #fff9fd;
+  color: #66517c;
+  box-shadow: 3px 3px 0 #c8a9d8;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+#readingView .reading-topbar button:hover:not(:disabled) {
+  background: #f7cce7;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #a77cb9;
+}
+
+
+/* ==========================================
+   PHASE 3 — COZY READING WORKSPACE
+   ========================================== */
+
+/* Background surrounding the book */
+#readingView .reading-workspace {
+  background:
+    radial-gradient(
+      circle at 18% 25%,
+      rgba(247, 204, 231, 0.55),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 82% 75%,
+      rgba(221, 197, 240, 0.5),
+      transparent 40%
+    ),
+    #fff3fa;
+}
+
+/* Reading controls */
+#readingView .reading-bottom {
+  background: #fffafd;
+  border-top: 3px solid #66517c;
+}
+
+/* Page indicator */
+#readingView .page-indicator {
+  color: #66517c;
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 700;
+}
+
+/* Navigation buttons */
+#readingView .reading-bottom button {
+  border: 2px solid #66517c;
+  border-radius: 0;
+  background: #fff9fd;
+  color: #66517c;
+  box-shadow: 3px 3px 0 #c8a9d8;
+}
+
+#readingView .reading-bottom button:hover:not(:disabled) {
+  background: #f7cce7;
+  box-shadow: 5px 5px 0 #a77cb9;
+}
+
+
+/* ==========================================
+   PHASE 3 — READER INTERACTION POLISH
+   ========================================== */
+
+#readingView button {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+#readingView button:focus-visible {
+  outline: 3px dashed #a77cb9;
+  outline-offset: 4px;
+}
+
+#readingView button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #c8a9d8;
+}
+
+#readingView button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  #readingView .reading-topbar button,
+  #readingView .reading-bottom button {
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   READING PREVIEW — RESPONSIVE BOOK SIZE
+   ========================================== */
+
+#readingView .reading-book.reading-book-open {
+  width: min(100%, 900px, calc((100dvh - 240px) * 26 / 17));
+  max-width: 900px;
+}
+
+/* Allow the book to shrink within the available space */
+#readingView .reading-book-area {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Keep the page proportions */
+#readingView .reading-book-open .reading-page-frame {
+  min-width: 0;
+  aspect-ratio: 650 / 850;
+}
+
+
+/* ==========================================
+   FONT PICKER — SHOW ACTUAL FONT STYLE
+   ========================================== */
+
+#editorView #fontSelect {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Font options */
+#fontSelect option[value="serif"] {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+#fontSelect option[value="sans"] {
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+#fontSelect option[value="mono"] {
+  font-family: "DM Mono", monospace;
+}
+
+#fontSelect option[value="handwriting"] {
+  font-family: "Comic Sans MS", cursive;
+}
+
+
+/* ==========================================
+   PHASE 4B — RESPONSIVE PIXEL EDITOR
+   ========================================== */
+
+/* Tablet and smaller laptop screens */
+@media (max-width: 1024px) {
+
+  #editorView .editor-topbar {
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  #editorView .editor-topbar-left {
+    min-width: 0;
+  }
+
+  #editorView .editor-project-title {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 20px;
+  }
+
+  #editorView .editor-topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #editorView .editor-topbar-right .btn {
+    font-size: 12px;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+
+  #editorView .editor-topbar {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  #editorView .editor-topbar-left {
+    flex: 1 1 100%;
+  }
+
+  #editorView .editor-topbar-right {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  #editorView .editor-topbar-right .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 9px 10px;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  #editorView .editor-project-title {
+    font-size: 18px;
+  }
+}
+
+
+/* ==========================================
+   PHASE 4B — RESPONSIVE TOOLKIT
+   ========================================== */
+
+@media (max-width: 1024px) {
+
+  #editorView .editor-sidebar {
+    width: 76px;
+  }
+
+  #editorView .editor-options {
+    width: 225px;
+    padding: 18px 14px;
+  }
+
+  #editorView .tool-button {
+    font-size: 12px;
+    padding: 10px 5px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  #editorView .editor-workspace {
+    position: relative;
+    min-height: 0;
+  }
+
+  #editorView .editor-sidebar {
+    width: 62px;
+  }
+
+  #editorView .editor-options {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 62px;
+    z-index: 30;
+
+    width: min(280px, calc(100vw - 70px));
+    max-width: calc(100vw - 70px);
+    padding: 16px 12px;
+
+    overflow-y: auto;
+    box-shadow: 5px 0 0 #c8a9d8;
+  }
+
+  #editorView .tool-button {
+    min-height: 60px;
+    padding: 8px 3px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  #editorView .sidebar-heading {
+    padding: 12px 4px;
+    font-size: 9px;
+    text-align: center;
+  }
+
+  #editorView .editor-options input,
+  #editorView .editor-options select,
+  #editorView .editor-options textarea {
+    max-width: 100%;
+  }
+}
+
+
+/* ==========================================
+   PHASE 4B — RESPONSIVE CANVAS AREA
+   ========================================== */
+
+@media (max-width: 1024px) {
+
+  #editorView .canvas-workspace {
+    flex: 1;
+    min-width: 0;
+  }
+
+  #editorView .canvas-scroll-area {
+    min-width: 0;
+    padding: 24px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  #editorView .canvas-toolbar {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  #editorView .canvas-scroll-area {
+    padding: 14px;
+    justify-content: safe center;
+  }
+
+  #editorView .canvas-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: auto;
+  }
+
+  #editorView .canvas-toolbar-right {
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-left: auto;
+  }
+
+  #editorView .workspace-label {
+    display: none;
+  }
+}
+
+
+/* ==========================================
+   PHASE 4B — RESPONSIVE PAGE CONTROLS
+   ========================================== */
+
+@media (max-width: 768px) {
+
+  #editorView .editor-bottom-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  #editorView .page-navigation,
+  #editorView .page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  #editorView .page-actions .btn,
+  #editorView .page-navigation .btn {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
+
+
+/* ==========================================
+   PHASE 4C — FINAL UI POLISH
+   ========================================== */
+
+/* Consistent focus appearance */
+.kawaii-home button:focus-visible,
+#libraryView button:focus-visible,
+#editorView button:focus-visible,
+#readingView button:focus-visible {
+  outline: 3px dashed #a77cb9;
+  outline-offset: 4px;
+}
+
+/* Pixel-style button interaction */
+.kawaii-home .game-btn,
+#libraryView .btn,
+#editorView .btn,
+#readingView .btn {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+/* Pressed button effect */
+.kawaii-home .game-btn:active:not(:disabled),
+#libraryView .btn:active:not(:disabled),
+#editorView .btn:active:not(:disabled),
+#readingView .btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+}
+
+/* Consistent form focus */
+#editorView input:focus-visible,
+#editorView select:focus-visible,
+#editorView textarea:focus-visible {
+  outline: 2px solid #a77cb9;
+  outline-offset: 2px;
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .kawaii-home .game-btn,
+  #libraryView .btn,
+  #editorView .btn,
+  #readingView .btn {
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   PHASE 4C — FORM POLISH
+   ========================================== */
+
+#editorView .form-input,
+#editorView .form-select,
+#editorView .form-textarea {
+  border: 2px solid #bfa4cf;
+  border-radius: 0;
+  background: #fffafd;
+  color: #66517c;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+#editorView .form-input:focus,
+#editorView .form-select:focus,
+#editorView .form-textarea:focus {
+  border-color: #a77cb9;
+  box-shadow: 3px 3px 0 #e2c8ed;
+}
+
+/* Preserve the font picker live preview */
+#editorView #fontSelect {
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #editorView .form-input,
+  #editorView .form-select,
+  #editorView .form-textarea {
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   PIXEL GAME — CREATE SCRAPBOOK POPUP
+   ========================================== */
+
+#createModal {
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+#createModal .modal-card {
+  position: relative;
+  width: min(100%, 520px);
+  max-width: 520px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 32px;
+
+  background: #fff8fc;
+  border: 4px solid #66517c;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 #c8a9d8;
+
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Small decorative heading */
+#createModal .modal-eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  color: #ad7ba9;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Main popup title */
+#createModal #createModalTitle {
+  margin: 0 0 14px;
+  color: #66517c;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: clamp(28px, 5vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+#createModal #createModalTitle em {
+  color: #c27d9e;
+  font-family: inherit;
+  font-style: normal;
+}
+
+/* Description */
+#createModal .modal-card > p {
+  margin-bottom: 22px;
+  color: #826d90;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Form labels */
+#createModal .field-label {
+  display: block;
+  margin: 16px 0 8px;
+  color: #66517c;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Name and description fields */
+#createModal .form-input,
+#createModal .form-textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 3px solid #c8a9d8;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #eee0f4;
+
+  color: #66517c;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 16px;
+}
+
+#createModal .form-textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#createModal .form-input:focus,
+#createModal .form-textarea:focus {
+  outline: 2px solid #a77cb9;
+  outline-offset: 3px;
+}
+
+/* Create button */
+#createModal .btn-primary {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 20px;
+
+  background: #f3b5d0;
+  border: 3px solid #66517c;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #66517c;
+
+  color: #66517c;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#createModal .btn-primary:hover {
+  background: #ffd2e4;
+  transform: translate(-1px, -1px);
+}
+
+#createModal .btn-primary:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #66517c;
+}
+
+/* Close button */
+#createModal .modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  width: 34px;
+  height: 34px;
+  background: #f7d6e7;
+  border: 2px solid #66517c;
+  border-radius: 0;
+  color: #66517c;
+}
+
+/* Mobile popup */
+@media (max-width: 600px) {
+  #createModal .modal-card {
+    padding: 24px 18px;
+    box-shadow: 5px 5px 0 #c8a9d8;
+  }
+
+  #createModal #createModalTitle {
+    font-size: 29px;
+    padding-right: 25px;
+  }
+
+  #createModal .modal-card > p {
+    font-size: 14px;
+  }
+}
+
+
+/* ==========================================
+   PIXEL GAME — DELETE CONFIRMATION POPUP
+   ========================================== */
+
+#confirmModal {
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main confirmation window */
+#confirmModal .modal-card {
+  position: relative;
+  width: min(100%, 460px);
+  max-width: 460px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 32px;
+
+  background: #fff8fc;
+  border: 4px solid #66517c;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 #c8a9d8;
+
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Confirmation heading */
+#confirmModal .modal-card h2 {
+  margin: 0 0 14px;
+  color: #66517c;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+/* Confirmation message */
+#confirmModal #confirmModalMessage {
+  color: #826d90;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Buttons container */
+#confirmModal .modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Both buttons */
+#confirmModal .modal-actions .btn {
+  flex: 1 1 140px;
+  min-height: 48px;
+  padding: 10px 16px;
+
+  border: 3px solid #66517c;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #66517c;
+
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+/* Cancel button */
+#confirmModal #confirmCancelBtn {
+  background: #e9dcf5;
+  color: #66517c;
+}
+
+/* Delete button */
+#confirmModal #confirmDeleteBtn {
+  background: #f5b4c4;
+  color: #66517c;
+}
+
+/* Hover effects */
+#confirmModal #confirmCancelBtn:hover {
+  background: #d9c5ef;
+}
+
+#confirmModal #confirmDeleteBtn:hover {
+  background: #f6a1b6;
+}
+
+/* Pixel button press effect */
+#confirmModal .modal-actions .btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #66517c;
+}
+
+/* Keyboard accessibility */
+#confirmModal button:focus-visible {
+  outline: 3px dashed #a77cb9;
+  outline-offset: 5px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  #confirmModal .modal-card {
+    padding: 24px 18px;
+    box-shadow: 5px 5px 0 #c8a9d8;
+  }
+
+  #confirmModal .modal-card h2 {
+    font-size: 25px;
+  }
+
+  #confirmModal #confirmModalMessage {
+    font-size: 15px;
+  }
+
+  #confirmModal .modal-actions {
+    flex-direction: column;
+  }
+
+  #confirmModal .modal-actions .btn {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #confirmModal .modal-actions .btn {
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   PHASE 4C — PIXEL BOOKSHELF POLISH
+   ========================================== */
+
+/* Bookshelf container */
+#libraryView .memory-bookshelf {
+  border: 4px solid #66517c;
+  border-radius: 0;
+  box-shadow: 7px 7px 0 #c8a9d8;
+  overflow: hidden;
+}
+
+/* Individual scrapbook cards */
+#libraryView .scrapbook-card {
+  min-width: 0;
+  font-family: "Pixelify Sans", sans-serif;
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease;
+}
+
+@media (hover: hover) {
+  #libraryView .scrapbook-card:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.025);
+  }
+}
+
+/* Scrapbook cover */
+#libraryView .scrapbook-card-cover {
+  border-radius: 0;
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Cover typography */
+#libraryView .cover-title {
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+#libraryView .cover-eyebrow,
+#libraryView .cover-footer {
+  font-family: "Pixelify Sans", sans-serif;
+  letter-spacing: 1px;
+}
+
+/* Card information */
+#libraryView .card-title {
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+#libraryView .card-date,
+#libraryView .card-page-count {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Card action buttons */
+#libraryView .card-open-btn,
+#libraryView .card-delete-btn {
+  font-family: "Pixelify Sans", sans-serif;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+#libraryView .card-open-btn:active:not(:disabled),
+#libraryView .card-delete-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+}
+
+/* Keyboard navigation */
+#libraryView .scrapbook-card button:focus-visible {
+  outline: 3px dashed #a77cb9;
+  outline-offset: 4px;
+}
+
+
+/* ==========================================
+   PHASE 4C — PIXEL EMPTY LIBRARY
+   ========================================== */
+
+#libraryView .library-empty:not([hidden]) {
+  width: min(100%, 620px);
+  margin: 32px auto;
+  padding: 38px 28px;
+
+  background: #fffafd;
+  border: 4px solid #66517c;
+  border-radius: 0;
+  box-shadow: 7px 7px 0 #c8a9d8;
+
+  text-align: center;
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Book illustration */
+#libraryView .empty-illustration {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f4e4fb;
+  border: 3px solid #66517c;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #c8a9d8;
+
+  color: #a779ae;
+}
+
+/* Decorative label */
+#libraryView .empty-eyebrow {
+  color: #b47ca3;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Heading */
+#libraryView .library-empty h2 {
+  margin: 14px 0;
+  color: #66517c;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Description */
+#libraryView .library-empty p {
+  max-width: 440px;
+  margin: 0 auto 24px;
+
+  color: #826d90;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Create button */
+#libraryView #emptyCreateBtn {
+  min-height: 50px;
+  padding: 12px 20px;
+
+  background: #f3b5d0;
+  border: 3px solid #66517c;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #66517c;
+
+  color: #66517c;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#libraryView #emptyCreateBtn:hover {
+  background: #ffd2e4;
+}
+
+#libraryView #emptyCreateBtn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #66517c;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  #libraryView .library-empty:not([hidden]) {
+    padding: 28px 16px;
+    margin: 24px auto;
+    box-shadow: 5px 5px 0 #c8a9d8;
+  }
+
+  #libraryView .empty-illustration {
+    width: 80px;
+    height: 80px;
+  }
+
+  #libraryView .library-empty p {
+    font-size: 15px;
+  }
+
+  #libraryView #emptyCreateBtn {
+    width: 100%;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #libraryView .scrapbook-card,
+  #libraryView .card-open-btn,
+  #libraryView .card-delete-btn {
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   SCRAPBOOK STUDIO — TEXT SIZE CONTROL
+   ========================================== */
+
+#editorView .text-size-control {
+  margin: 18px 0;
+  padding: 16px 12px;
+
+  background: #fff2fa;
+  border: 3px solid #66517c;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #ddc5f0;
+}
+
+#editorView .text-size-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* Font size slider */
+#editorView #fontSizeSlider {
+  flex: 1;
+  min-width: 0;
+  height: 9px;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: #ddc5f0;
+  border: 2px solid #66517c;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+#editorView #fontSizeSlider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 20px;
+  height: 20px;
+
+  background: #f3b5d0;
+  border: 3px solid #66517c;
+  border-radius: 0;
+  cursor: grab;
+}
+
+#editorView #fontSizeSlider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #f3b5d0;
+  border: 3px solid #66517c;
+  border-radius: 0;
+  cursor: grab;
+}
+
+/* Number input */
+#editorView .text-size-number {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 6px;
+  background: #ffffff;
+  border: 2px solid #66517c;
+}
+
+#editorView #fontSizeInput {
+  width: 46px;
+  padding: 3px 0;
+
+  border: none;
+  background: transparent;
+  color: #66517c;
+
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+#editorView #fontSizeInput:focus {
+  outline: none;
+}
+
+#editorView .text-size-number span {
+  color: #826d90;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 13px;
+}
+
+/* Small and large labels */
+#editorView .text-size-hints {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+
+  color: #987da6;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 12px;
+}

@@ -1,0 +1,1680 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFF1F7">
+
+  <meta
+    name="description"
+    content="Scrapbook Studio is a cute and cozy digital scrapbook decorating game."
+  >
+
+  <title>Scrapbook Studio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+  href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap"
+  rel="stylesheet"
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Lucide Icons -->
+  <script
+    src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+    defer
+  ></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- JavaScript -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- DECORATIVE BACKGROUND -->
+  <div class="site-grain" aria-hidden="true"></div>
+
+  <!-- ==========================================
+       NAVIGATION
+       ========================================== -->
+
+  <header class="site-header" id="siteHeader">
+
+    <nav class="navbar container" aria-label="Main navigation">
+
+      <a href="#home" class="brand" data-view-link="home">
+
+        <span class="brand-icon" aria-hidden="true">
+          <i data-lucide="book-heart"></i>
+        </span>
+
+        <span class="brand-name">
+          scrapbook<span class="brand-accent">studio.</span>
+        </span>
+
+      </a>
+
+      <div class="nav-links">
+
+        <a
+          href="#home"
+          class="nav-link active"
+          data-view-link="home"
+        >
+          Home
+        </a>
+
+        <a
+          href="#library"
+          class="nav-link"
+          data-view-link="library"
+        >
+          My Scrapbooks
+        </a>
+
+        <a
+          href="#features"
+          class="nav-link"
+          id="featuresLink"
+        >
+          Features
+        </a>
+
+      </div>
+
+      <button
+        class="btn btn-primary nav-create-btn"
+        id="navCreateBtn"
+        type="button"
+      >
+        <i data-lucide="plus"></i>
+        <span>Create Scrapbook</span>
+      </button>
+
+      <button
+        class="mobile-menu-toggle icon-button"
+        id="mobileMenuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <i data-lucide="menu"></i>
+      </button>
+
+    </nav>
+
+  </header>
+
+  <!-- ==========================================
+       MAIN CONTENT
+       ========================================== -->
+
+  <main id="mainContent">
+
+    <!-- ========================================
+         HOME VIEW — KAWAII GAME MAIN MENU
+         ======================================== -->
+
+    <section
+      id="homeView"
+      class="app-view home-view kawaii-home"
+      aria-labelledby="heroTitle"
+    >
+
+      <!-- FLOATING DECORATIONS -->
+
+      <div class="game-floating-decor" aria-hidden="true">
+        <span class="decor decor-1">✿</span>
+        <span class="decor decor-2">♡</span>
+        <span class="decor decor-3">✦</span>
+        <span class="decor decor-4">✿</span>
+        <span class="decor decor-5">✿</span>
+        <span class="decor decor-6">✧</span>
+      </div>
+
+      <!-- MAIN GAME MENU -->
+
+      <section class="kawaii-game-hero">
+
+        <div class="game-menu-window">
+
+          <!-- GAME WINDOW HEADER -->
+
+          <div class="game-window-bar">
+
+            <div class="game-window-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <span class="game-window-label">
+              ✿ SCRAPBOOK_STUDIO.EXE
+            </span>
+
+            <span class="game-window-star" aria-hidden="true">
+              ★
+            </span>
+
+          </div>
+
+          <!-- GAME WINDOW CONTENT -->
+
+          <div class="game-menu-content">
+
+            <!-- LEFT SIDE -->
+
+            <div class="game-menu-copy">
+
+              <div class="game-status">
+                <span class="game-status-dot"></span>
+                YOUR LITTLE CREATIVE WORLD
+              </div>
+
+              <p class="game-eyebrow">
+                ✿ welcome to ✿
+              </p>
+
+              <h1 id="heroTitle">
+                Scrapbook
+                <span>Studio!</span>
+              </h1>
+
+              <p class="game-description">
+                A cozy little place to collect memories,
+                decorate dreamy pages, and make something
+                wonderfully yours.
+              </p>
+
+              <div class="game-menu-buttons">
+
+                <button
+                  type="button"
+                  class="game-btn game-btn-primary"
+                  id="heroCreateBtn"
+                >
+                  <span aria-hidden="true">✦</span>
+                  START DECORATING
+                  <span aria-hidden="true">✦</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="game-btn game-btn-secondary"
+                  id="heroLibraryBtn"
+                >
+                  <span aria-hidden="true">▣</span>
+                  MY SCRAPBOOKS
+                </button>
+
+              </div>
+
+              <div class="game-menu-note">
+                <span aria-hidden="true">♡</span>
+                made for little moments & big memories
+              </div>
+
+            </div>
+
+            <!-- RIGHT SIDE: ILLUSTRATED SCRAPBOOK -->
+
+            <div class="game-menu-art" aria-hidden="true">
+
+              <div class="game-art-sparkle sparkle-a">✦</div>
+              <div class="game-art-sparkle sparkle-b">✿</div>
+              <div class="game-art-sparkle sparkle-c">♡</div>
+
+              <div class="game-scrapbook pixel-scrapbook-art">
+                <img
+                  src="assets/images/pixel-scrapbook.png"
+                  alt=""
+                  class="pixel-scrapbook-image"
+                  width="320"
+                  height="420"
+                  >
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- GAME WINDOW FOOTER -->
+
+          <div class="game-window-bottom">
+            <span>✿ create • decorate • remember</span>
+            <span>♡ cozy mode on</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ====================================
+           FEATURES — HOW TO PLAY
+           ==================================== -->
+
+      <section
+        class="kawaii-features"
+        id="features"
+        aria-labelledby="featuresTitle"
+      >
+
+        <div class="kawaii-section-heading">
+
+          <span class="kawaii-section-tag">
+            ✧ HOW TO CREATE ✧
+          </span>
+
+          <h2 id="featuresTitle">
+            Your creativity, your rules!
+          </h2>
+
+          <p>
+            Every scrapbook is a tiny world waiting
+            for your favorite memories.
+          </p>
+
+        </div>
+
+        <div class="kawaii-feature-grid">
+
+          <article class="kawaii-feature-card">
+
+            <span class="feature-level">
+              01 / COLLECT
+            </span>
+
+            <h3>Add your memories</h3>
+
+            <p>
+              Upload your favorite photos and arrange
+              them however you like.
+            </p>
+
+          </article>
+
+          <article class="kawaii-feature-card">
+
+            <span class="feature-level">
+              02 / DECORATE
+            </span>
+
+            <h3>Make it adorable</h3>
+
+            <p>
+              Add cute stickers, lovely text,
+              and colorful paper backgrounds.
+            </p>
+
+          </article>
+
+          <article class="kawaii-feature-card">
+
+            <span class="feature-level">
+              03 / KEEP
+            </span>
+
+            <h3>Save your stories</h3>
+
+            <p>
+              Build your own collection of scrapbooks
+              and revisit your favorite moments.
+            </p>
+
+          </article>
+
+        </div>
+
+        <div class="kawaii-feature-action">
+
+          <button
+            type="button"
+            class="game-btn game-btn-primary"
+            id="howCreateBtn"
+          >
+            ✿ Create My First Scrapbook
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- ====================================
+           BOTTOM CALL TO ACTION
+           ==================================== -->
+
+      <section class="kawaii-end-section">
+
+        <div class="kawaii-end-card">
+
+          <div class="kawaii-end-decor" aria-hidden="true">
+            ✿ ♡ ✿ 
+          </div>
+
+          <span class="kawaii-section-tag">
+            A LITTLE SPACE JUST FOR YOU
+          </span>
+
+          <h2>Ready to make some memories?</h2>
+
+          <p>
+            Your next favorite scrapbook is only
+            one click away.
+          </p>
+
+          <button
+            type="button"
+            class="game-btn game-btn-primary"
+            id="ctaCreateBtn"
+          >
+            Let's Get Creative!
+          </button>
+
+        </div>
+
+      </section>
+
+    </section>
+
+    <!-- ========================================
+         LIBRARY VIEW — ORIGINAL FUNCTIONALITY
+         ======================================== -->
+
+    <section
+      id="libraryView"
+      class="app-view library-view"
+      aria-labelledby="libraryTitle"
+      hidden
+    >
+
+      <div class="container library-container">
+
+        <div class="library-topline">
+
+          <div>
+
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              YOUR PERSONAL COLLECTION
+            </div>
+
+            <h1 id="libraryTitle" class="page-title">
+              My <em>Scrapbooks.</em>
+            </h1>
+
+            <p class="page-subtitle">
+              A little home for all your beautiful memories.
+            </p>
+
+          </div>
+
+          <button
+            class="btn btn-primary"
+            id="libraryCreateBtn"
+            type="button"
+          >
+            <i data-lucide="plus"></i>
+            New Scrapbook
+          </button>
+
+        </div>
+
+        <div class="library-toolbar">
+
+          <div class="library-count">
+            <i data-lucide="book-open"></i>
+            <span id="scrapbookCount">0 scrapbooks</span>
+          </div>
+
+          <label class="sort-control">
+            <span>Sort by</span>
+
+            <select id="sortSelect">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name">Name A–Z</option>
+            </select>
+
+          </label>
+
+        </div>
+
+        
+        <!-- INTERACTIVE MEMORY BOOKSHELF -->
+
+        <div class="memory-bookshelf">
+
+          <div class="bookshelf-heading">
+            <div class="bookshelf-heading-text">
+
+              <div>
+                <h2>My Little Bookshelf</h2>
+                  <p>Every book holds a little story ♡</p>
+              </div>
+
+          </div>
+
+        </div>
+
+        <div class="bookshelf-body">
+
+          <div
+            class="scrapbook-grid bookshelf-grid"
+            id="scrapbookGrid"
+            aria-live="polite"
+          ></div>
+
+        </div>
+
+        <div class="bookshelf-footer">
+          <span>✿ MY PRECIOUS MEMORIES ✿</span>
+        </div>
+
+    </div>
+
+        <div class="library-empty" id="libraryEmpty">
+
+          <div class="empty-illustration">
+            <i data-lucide="book-heart"></i>
+            <span>✿</span>
+          </div>
+
+          <span class="empty-eyebrow">
+            A BLANK PAGE, A NEW BEGINNING
+          </span>
+
+          <h2>Your story starts here.</h2>
+
+          <p>
+            No scrapbooks yet! Create your first one
+            and start collecting the moments that matter.
+          </p>
+
+          <button
+            class="btn btn-primary"
+            id="emptyCreateBtn"
+            type="button"
+          >
+            <i data-lucide="plus"></i>
+            Create My First Scrapbook
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+<!-- ========================================
+     SCRAPBOOK READING MODE
+     ======================================== -->
+
+<section
+  id="readingView"
+  class="app-view reading-view"
+  aria-label="Scrapbook reading mode"
+  hidden
+>
+  <div class="reading-container">
+
+    <div class="reading-topbar">
+      <button
+        type="button"
+        class="btn btn-outline"
+        id="readingBackBtn"
+      >
+        ← My Bookshelf
+      </button>
+
+      <div class="reading-heading">
+        <span>♡ MY LITTLE MEMORIES ♡</span>
+        <h1 id="readingTitle">My Scrapbook</h1>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="readingEditBtn"
+      >
+        ✎ Edit Scrapbook
+      </button>
+    </div>
+
+    <div class="reading-book-area">
+
+      <button
+        type="button"
+        class="reading-arrow"
+        id="readingPrevBtn"
+        aria-label="Previous page"
+      >
+        ❮
+      </button>
+
+      <div class="reading-book reading-book-open" id="readingBook">
+        <div class="reading-page-frame reading-left-frame">
+          <div
+            id="readingLeftPage"
+            class="reading-page"
+          ></div>
+        </div>
+
+        <div class="reading-book-spine" aria-hidden="true"></div>
+
+        <div class="reading-page-frame reading-right-frame">
+          <div
+            id="readingRightPage"
+            class="reading-page"
+          ></div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="reading-arrow"
+        id="readingNextBtn"
+        aria-label="Next page"
+      >
+        ❯
+      </button>
+
+    </div>
+
+    <div class="reading-bottom">
+      <span id="readingPageIndicator">Page 1 of 1</span>
+      <p>Every little memory is worth keeping ♡</p>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- ========================================
+         EDITOR VIEW — ORIGINAL FUNCTIONALITY
+         ======================================== -->
+
+    <section
+      id="editorView"
+      class="app-view editor-view"
+      aria-label="Scrapbook editor"
+      hidden
+    >
+
+      <!-- EDITOR TOPBAR -->
+
+      <div class="editor-topbar">
+
+        <div class="editor-topbar-left">
+
+          <button
+            class="icon-button editor-back"
+            id="editorBackBtn"
+            type="button"
+            aria-label="Back to scrapbooks"
+            title="Back to scrapbooks"
+          >
+            <i data-lucide="arrow-left"></i>
+          </button>
+
+          <div class="editor-project-info">
+
+            <span class="editor-project-label">
+              NOW EDITING
+            </span>
+
+            <input
+              type="text"
+              id="projectTitleInput"
+              class="editor-project-title"
+              aria-label="Scrapbook title"
+              maxlength="60"
+              value="Untitled Scrapbook"
+            >
+
+          </div>
+
+        </div>
+
+        <div class="editor-topbar-center">
+
+          <span class="save-status" id="saveStatus">
+            <i data-lucide="check-circle-2"></i>
+            All changes saved
+          </span>
+
+        </div>
+
+        <div class="editor-topbar-right">
+
+          <button
+            class="btn btn-outline btn-small"
+            id="undoBtn"
+            type="button"
+            title="Undo"
+            aria-label="Undo"
+          >
+            <i data-lucide="undo-2"></i>
+          </button>
+
+          <button
+            class="btn btn-outline btn-small"
+            id="redoBtn"
+            type="button"
+            title="Redo"
+            aria-label="Redo"
+          >
+            <i data-lucide="redo-2"></i>
+          </button>
+
+          <button
+            class="btn btn-outline btn-small"
+            id="saveProjectBtn"
+            type="button"
+          >
+            <i data-lucide="save"></i>
+            Save
+          </button>
+
+          <button
+            class="btn btn-outline btn-small"
+            id="previewBookBtn"
+            type="button"
+            title="Preview scrapbook as a flipbook">
+            <i data-lucide="book-open"></i>
+            Preview as Book
+          </button>
+          
+          <button
+            class="btn btn-primary btn-small"
+            id="exportBtn"
+            type="button"
+          >
+            <i data-lucide="download"></i>
+            Export PNG
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- EDITOR WORKSPACE -->
+
+      <div class="editor-workspace">
+
+        <!-- LEFT TOOLBAR -->
+
+        <aside
+          class="editor-sidebar"
+          aria-label="Editor tools"
+        >
+
+          <div class="sidebar-heading">
+            <span>YOUR TOOLKIT</span>
+            <i data-lucide="sparkles"></i>
+          </div>
+
+          <div class="tool-buttons">
+
+            <button
+              class="tool-button active"
+              data-tool="photos"
+              type="button"
+            >
+              <i data-lucide="image"></i>
+              <span>Photos</span>
+            </button>
+
+            <button
+              class="tool-button"
+              data-tool="text"
+              type="button"
+            >
+              <i data-lucide="type"></i>
+              <span>Text</span>
+            </button>
+
+            <button
+              class="tool-button"
+              data-tool="stickers"
+              type="button"
+            >
+              <i data-lucide="sticker"></i>
+              <span>Stickers</span>
+            </button>
+
+            <button
+              class="tool-button"
+              data-tool="background"
+              type="button"
+            >
+              <i data-lucide="palette"></i>
+              <span>Paper</span>
+            </button>
+
+            <button
+              class="tool-button"
+              data-tool="layers"
+              type="button"
+            >
+              <i data-lucide="layers"></i>
+              <span>Layers</span>
+            </button>
+
+          </div>
+
+          <div class="sidebar-footer">
+            <span>MADE WITH ♡</span>
+          </div>
+
+        </aside>
+
+        <!-- TOOL OPTIONS PANEL -->
+
+        <aside
+          class="editor-options"
+          id="editorOptions"
+          aria-label="Tool options"
+        >
+
+          <div class="options-header">
+
+            <h2 id="optionsTitle">
+              Add Photos
+            </h2>
+
+            <button
+              class="icon-button options-close"
+              id="optionsCloseBtn"
+              type="button"
+              aria-label="Close tool options"
+            >
+              <i data-lucide="x"></i>
+            </button>
+
+          </div>
+
+          <!-- PHOTOS PANEL -->
+
+          <div
+            class="tool-panel active"
+            id="photosPanel"
+            data-panel="photos"
+          >
+
+            <p class="panel-description">
+              Add your favorite memories to the page.
+            </p>
+
+            <label class="upload-area" for="photoUpload">
+              <i data-lucide="upload-cloud"></i>
+              <strong>Upload your photos</strong>
+              <span>Choose images from your device</span>
+            </label>
+
+            <input
+              type="file"
+              id="photoUpload"
+              accept="image/png,image/jpeg,image/webp"
+              multiple
+              hidden
+            >
+
+            <div class="panel-divider">
+              <span>PHOTO STYLES</span>
+            </div>
+
+            <div class="photo-style-grid">
+
+              <button
+                class="photo-style active"
+                data-photo-style="polaroid"
+                type="button"
+              >
+                <span class="style-preview style-polaroid"></span>
+                Polaroid
+              </button>
+
+              <button
+                class="photo-style"
+                data-photo-style="classic"
+                type="button"
+              >
+                <span class="style-preview style-classic"></span>
+                Classic
+              </button>
+
+              <button
+                class="photo-style"
+                data-photo-style="rounded"
+                type="button"
+              >
+                <span class="style-preview style-rounded"></span>
+                Rounded
+              </button>
+
+            </div>
+
+          </div>
+
+          <!-- TEXT PANEL -->
+
+          <div
+            class="tool-panel"
+            id="textPanel"
+            data-panel="text"
+            hidden
+          >
+
+            <p class="panel-description">
+              Add a little note, quote, or special date.
+            </p>
+
+            <label class="field-label" for="textContent">
+              YOUR TEXT
+            </label>
+
+            <textarea
+              id="textContent"
+              class="form-textarea"
+              rows="3"
+              placeholder="Write something lovely..."
+            ></textarea>
+
+            <label class="field-label" for="fontSelect">
+              FONT STYLE
+            </label>
+
+            <select id="fontSelect" class="form-select">
+              <option value="serif">Elegant Serif</option>
+              <option value="sans">Modern Sans</option>
+              <option value="mono">Typewriter</option>
+              <option value="handwriting">Handwritten</option>
+            </select>
+
+            <!-- TEXT SIZE CONTROL -->
+             <div class="text-size-control">
+                <label class="field-label" for="fontSizeSlider">
+                  TEXT SIZE
+                </label>
+              
+              <div class="text-size-row">
+
+                <input
+                  type="range"
+                  id="fontSizeSlider"
+                  min="12"
+                  max="100"
+                  step="1"
+                  value="28"
+                >
+
+                <div class="text-size-number">
+                  <input
+                    type="number"
+                    id="fontSizeInput"
+                    min="12"
+                    max="100"
+                    value="28"
+                    aria-label="Text size in pixels"
+                  >
+                  <span>px</span>
+                </div>
+
+              </div>
+
+              <div class="text-size-hints">
+                <span>Small</span>
+                <span>Large</span>
+              </div>
+
+            </div>
+
+            <label class="field-label" for="textColor">
+              TEXT COLOR
+            </label>
+
+            <input
+              type="color"
+              id="textColor"
+              class="color-input"
+              value="#795D58"
+            >
+
+            <button
+              class="btn btn-primary btn-full"
+              id="addTextBtn"
+              type="button"
+            >
+              <i data-lucide="plus"></i>
+              Add Text
+            </button>
+
+          </div>
+
+          <!-- STICKERS PANEL -->
+
+          <div
+            class="tool-panel"
+            id="stickersPanel"
+            data-panel="stickers"
+            hidden
+          >
+
+            <p class="panel-description">
+              Decorate your page with little happy things.
+            </p>
+            
+<div class="sticker-grid" id="stickerGrid">
+
+  <button class="sticker-option" type="button" data-sticker-image="bear.png" title="Teddy Bear">
+    <img src="assets/stickers/bear.png" alt="Teddy Bear">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="blue_bow.png" title="Blue Bow">
+    <img src="assets/stickers/blue_bow.png" alt="Blue Bow">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="blue_butterfly.png" title="Blue Butterfly">
+    <img src="assets/stickers/blue_butterfly.png" alt="Blue Butterfly">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="blue_cherry.png" title="Blue Cherry">
+    <img src="assets/stickers/blue_cherry.png" alt="Blue Cherry">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="bow.png" title="Pink Bow">
+    <img src="assets/stickers/bow.png" alt="Pink Bow">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="butterfly.png" title="Pink Butterfly">
+    <img src="assets/stickers/butterfly.png" alt="Pink Butterfly">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="cherry.png" title="Cherry">
+    <img src="assets/stickers/cherry.png" alt="Cherry">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="flower.png" title="Pink Lily">
+    <img src="assets/stickers/flower.png" alt="Pink Lily">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="flowers.png" title="Tulip Bouquet">
+    <img src="assets/stickers/flowers.png" alt="Tulip Bouquet">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="headphone.png" title="Headphones">
+    <img src="assets/stickers/headphone.png" alt="Headphones">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="lace.png" title="Blue Lace">
+    <img src="assets/stickers/lace.png" alt="Blue Lace">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="lace_pink.png" title="Pink Lace">
+    <img src="assets/stickers/lace_pink.png" alt="Pink Lace">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="love.png" title="Blue Hearts">
+    <img src="assets/stickers/love.png" alt="Blue Hearts">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="moon.png" title="Moon">
+    <img src="assets/stickers/moon.png" alt="Moon">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="music.png" title="Music">
+    <img src="assets/stickers/music.png" alt="Music">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="rainbow.png" title="Blue Rainbow">
+    <img src="assets/stickers/rainbow.png" alt="Blue Rainbow">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="star.png" title="Star">
+    <img src="assets/stickers/star.png" alt="Star">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="strawberry.png" title="Strawberry">
+    <img src="assets/stickers/strawberry.png" alt="Strawberry">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="swan.png" title="Swans">
+    <img src="assets/stickers/swan.png" alt="Swans">
+  </button>
+
+  <button class="sticker-option" type="button" data-sticker-image="white_flower.png" title="White Flower">
+    <img src="assets/stickers/white_flower.png" alt="White Flower">
+  </button>
+
+</div>
+
+
+          </div>
+
+          <!-- BACKGROUND PANEL -->
+
+          <div
+            class="tool-panel"
+            id="backgroundPanel"
+            data-panel="background"
+            hidden
+          >
+
+            <p class="panel-description">
+              Choose the perfect paper for your story.
+            </p>
+
+            <div class="paper-grid">
+
+              <button
+                class="paper-option active"
+                data-paper="#FFF9F0"
+                type="button"
+                aria-label="Cream paper"
+                title="Cream"
+                style="--paper-color:#FFF9F0"
+              ></button>
+
+              <button
+                class="paper-option"
+                data-paper="#F9E4E8"
+                type="button"
+                aria-label="Blush paper"
+                title="Blush"
+                style="--paper-color:#F9E4E8"
+              ></button>
+
+              <button
+                class="paper-option"
+                data-paper="#E5EBDD"
+                type="button"
+                aria-label="Sage paper"
+                title="Sage"
+                style="--paper-color:#E5EBDD"
+              ></button>
+
+              <button
+                class="paper-option"
+                data-paper="#EDE5F7"
+                type="button"
+                aria-label="Lavender paper"
+                title="Lavender"
+                style="--paper-color:#EDE5F7"
+              ></button>
+
+              <button
+                class="paper-option"
+                data-paper="#F8E7D5"
+                type="button"
+                aria-label="Peach paper"
+                title="Peach"
+                style="--paper-color:#F8E7D5"
+              ></button>
+
+              <button
+                class="paper-option"
+                data-paper="#FFFFFF"
+                type="button"
+                aria-label="White paper"
+                title="White"
+                style="--paper-color:#FFFFFF"
+              ></button>
+
+            </div>
+
+            <label
+              class="field-label"
+              for="customPaperColor"
+            >
+              CUSTOM PAPER COLOR
+            </label>
+
+            <input
+              type="color"
+              id="customPaperColor"
+              class="color-input"
+              value="#FFF9F0"
+            >
+
+          </div>
+
+          <!-- LAYERS PANEL -->
+
+          <div
+            class="tool-panel"
+            id="layersPanel"
+            data-panel="layers"
+            hidden
+          >
+
+            <p class="panel-description">
+              Select and arrange items on your page.
+            </p>
+
+            <div class="layers-list" id="layersList">
+
+              <p class="layers-empty">
+                Your page is waiting for something lovely.
+              </p>
+
+            </div>
+
+          </div>
+
+        </aside>
+
+        <!-- CANVAS AREA -->
+
+        <div class="canvas-workspace">
+
+          <div class="canvas-toolbar">
+
+            <div class="canvas-toolbar-left">
+              <span class="workspace-label">
+                YOUR CREATIVE CANVAS
+              </span>
+            </div>
+
+            <div class="canvas-toolbar-right">
+
+              <button
+                class="icon-button"
+                id="zoomOutBtn"
+                type="button"
+                aria-label="Zoom out"
+              >
+                <i data-lucide="minus"></i>
+              </button>
+
+              <span class="zoom-label" id="zoomLabel">
+                100%
+              </span>
+
+              <button
+                class="icon-button"
+                id="zoomInBtn"
+                type="button"
+                aria-label="Zoom in"
+              >
+                <i data-lucide="plus"></i>
+              </button>
+
+              <button
+                class="icon-button"
+                id="resetZoomBtn"
+                type="button"
+                aria-label="Reset zoom"
+                title="Reset zoom"
+              >
+                <i data-lucide="maximize"></i>
+              </button>
+
+            </div>
+
+          </div>
+
+          <div
+            class="canvas-scroll-area"
+            id="canvasScrollArea"
+          >
+
+            <div
+              class="canvas-scale-wrapper"
+              id="canvasScaleWrapper"
+            >
+
+              <div
+                class="scrapbook-canvas"
+                id="scrapbookCanvas"
+                aria-label="Editable scrapbook page"
+              >
+
+                <!-- DECORATIVE PLACEHOLDER -->
+
+                <div
+                  class="canvas-placeholder"
+                  id="canvasPlaceholder"
+                >
+
+                  <span class="placeholder-flower">✿</span>
+
+                  <h2>Your little masterpiece.</h2>
+
+                  <p>
+                    Add photos, notes, and stickers
+                    to make this page yours.
+                  </p>
+
+                  <span class="placeholder-bottom">
+                    EVERY MEMORY TELLS A STORY ♡
+                  </span>
+
+                </div>
+
+                <!-- USER ITEMS APPEAR HERE -->
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- SELECTED ITEM TOOLBAR -->
+
+          <div
+            class="selection-toolbar"
+            id="selectionToolbar"
+            hidden
+          >
+
+            <span class="selection-label">
+              SELECTED ITEM
+            </span>
+
+
+            <button
+              class="icon-button"
+              id="addMemoryBtn"
+              type="button"
+              title="Add or edit secret memory"
+              aria-label="Add or edit secret memory"
+            >
+              <i data-lucide="heart"></i>
+            </button>
+
+
+            <button
+              class="icon-button"
+              id="rotateLeftBtn"
+              type="button"
+              title="Rotate left"
+              aria-label="Rotate left"
+            >
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+
+            <button
+              class="icon-button"
+              id="rotateRightBtn"
+              type="button"
+              title="Rotate right"
+              aria-label="Rotate right"
+            >
+              <i data-lucide="rotate-cw"></i>
+            </button>
+
+            <button
+              class="icon-button"
+              id="bringForwardBtn"
+              type="button"
+              title="Bring forward"
+              aria-label="Bring forward"
+            >
+              <i data-lucide="bring-to-front"></i>
+            </button>
+
+            <button
+              class="icon-button"
+              id="sendBackwardBtn"
+              type="button"
+              title="Send backward"
+              aria-label="Send backward"
+            >
+              <i data-lucide="send-to-back"></i>
+            </button>
+
+            <button
+              class="icon-button"
+              id="duplicateItemBtn"
+              type="button"
+              title="Duplicate item"
+              aria-label="Duplicate item"
+            >
+              <i data-lucide="copy"></i>
+            </button>
+
+            <button
+              class="icon-button danger-button"
+              id="deleteItemBtn"
+              type="button"
+              title="Delete item"
+              aria-label="Delete item"
+            >
+              <i data-lucide="trash-2"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PAGE NAVIGATION -->
+
+      <div class="editor-bottom-bar">
+
+        <div class="page-navigation">
+
+          <button
+            class="icon-button"
+            id="prevPageBtn"
+            type="button"
+            aria-label="Previous page"
+          >
+            <i data-lucide="chevron-left"></i>
+          </button>
+
+          <span id="pageIndicator">
+            Page 1 of 1
+          </span>
+
+          <button
+            class="icon-button"
+            id="nextPageBtn"
+            type="button"
+            aria-label="Next page"
+          >
+            <i data-lucide="chevron-right"></i>
+          </button>
+
+        </div>
+
+        <div class="page-actions">
+
+          <button
+            class="btn btn-outline btn-small"
+            id="deletePageBtn"
+            type="button"
+          >
+            <i data-lucide="trash-2"></i>
+            Delete Page
+          </button>
+
+          <button
+            class="btn btn-primary btn-small"
+            id="addPageBtn"
+            type="button"
+          >
+            <i data-lucide="plus"></i>
+            Add Page
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+
+  <footer class="site-footer" id="siteFooter">
+
+    <div class="container footer-layout">
+
+      <div class="footer-brand">
+
+        <span class="brand-name">
+          scrapbook<span class="brand-accent">studio.</span>
+        </span>
+
+        <p>
+          A little corner of the internet
+          for the things worth remembering.
+        </p>
+
+      </div>
+
+      <div class="footer-right">
+        <span>CREATED BY EVA</span>
+        <span>
+          © <span id="footerYear">2026</span>
+          SCRAPBOOK STUDIO
+        </span>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- ==========================================
+       CREATE SCRAPBOOK MODAL
+       ========================================== -->
+
+  <div
+    class="modal-overlay"
+    id="createModal"
+    hidden
+  >
+
+    <div
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="createModalTitle"
+    >
+
+      <button
+        class="modal-close icon-button"
+        id="closeCreateModalBtn"
+        type="button"
+        aria-label="Close dialog"
+      >
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="modal-decoration">✿</div>
+
+      <span class="modal-eyebrow">
+        A NEW LITTLE BEGINNING
+      </span>
+
+      <h2 id="createModalTitle">
+        Let's make some <em>memories.</em>
+      </h2>
+
+      <p>
+        Every beautiful scrapbook starts with a name.
+        What will you call yours?
+      </p>
+
+      <form id="createScrapbookForm">
+
+        <label
+          for="scrapbookName"
+          class="field-label"
+        >
+          SCRAPBOOK NAME
+        </label>
+
+        <input
+          type="text"
+          id="scrapbookName"
+          class="form-input"
+          placeholder="e.g. Little Moments of 2026"
+          maxlength="60"
+          required
+        >
+
+        <label
+          for="scrapbookDescription"
+          class="field-label"
+        >
+          DESCRIPTION (OPTIONAL)
+        </label>
+
+        <textarea
+          id="scrapbookDescription"
+          class="form-textarea"
+          rows="3"
+          placeholder="A little collection of..."
+          maxlength="200"
+        ></textarea>
+
+        <button
+          class="btn btn-primary btn-full"
+          type="submit"
+        >
+          <i data-lucide="sparkles"></i>
+          Create My Scrapbook
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- ==========================================
+       CONFIRMATION MODAL
+       ========================================== -->
+
+  <div
+    class="modal-overlay"
+    id="confirmModal"
+    hidden
+  >
+
+    <div
+      class="modal-card confirm-modal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirmModalTitle"
+      aria-describedby="confirmModalMessage"
+    >
+
+      <div class="confirm-icon">
+        <i data-lucide="alert-circle"></i>
+      </div>
+
+      <h2 id="confirmModalTitle">
+        Are you sure?
+      </h2>
+
+      <p id="confirmModalMessage">
+        This action cannot be undone.
+      </p>
+
+      <div class="confirm-actions">
+
+        <button
+          class="btn btn-outline"
+          id="confirmCancelBtn"
+          type="button"
+        >
+          Cancel
+        </button>
+
+        <button
+          class="btn btn-danger"
+          id="confirmDeleteBtn"
+          type="button"
+        >
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ==========================================
+       TOAST NOTIFICATION
+       ========================================== -->
+
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  >
+    <i data-lucide="check-circle-2"></i>
+    <span id="toastMessage">
+      Saved successfully!
+    </span>
+  </div>
+
+  <!-- ==========================================
+       LIBRARY CARD TEMPLATE
+       ========================================== -->
+
+  <template id="scrapbookCardTemplate">
+
+    <article class="scrapbook-card">
+
+      <div class="scrapbook-card-cover">
+
+        <div class="cover-decoration">
+          <span class="cover-flower">✿</span>
+          <span class="cover-heart">♡</span>
+        </div>
+
+        <div class="cover-content">
+
+          <span class="cover-eyebrow">
+            MY LITTLE COLLECTION
+          </span>
+
+          <h3 class="cover-title"></h3>
+
+          <span class="cover-footer">
+            MADE WITH LOVE ✧
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="scrapbook-card-info">
+
+        <div class="card-info-main">
+          <h3 class="card-title"></h3>
+          <p class="card-date"></p>
+          <span class="card-page-count"></span>
+        </div>
+
+        <div class="card-actions">
+
+          <button
+            class="card-open-btn"
+            type="button"
+            aria-label="Open scrapbook"
+          >
+            <i data-lucide="arrow-up-right"></i>
+          </button>
+
+          <button
+            class="card-delete-btn"
+            type="button"
+            aria-label="Delete scrapbook"
+          >
+            <i data-lucide="trash-2"></i>
+          </button>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  </template>
+
+</body>
+</html>
