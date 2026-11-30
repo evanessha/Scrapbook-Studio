@@ -4,7 +4,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#FFF1F7">
 
   <meta
@@ -13,6 +13,7 @@
   >
 
   <title>Scrapbook Studio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,12 +28,6 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
     rel="stylesheet"
   >
-
-  <!-- Lucide Icons -->
-  <script
-    src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
-    defer
-  ></script>
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -161,7 +156,7 @@
             </div>
 
             <span class="game-window-label">
-              ✿ SCRAPBOOK_STUDIO.EXE
+              Scrapbook Studio
             </span>
 
             <span class="game-window-star" aria-hidden="true">
@@ -193,9 +188,8 @@
               </h1>
 
               <p class="game-description">
-                A cozy little place to collect memories,
-                decorate dreamy pages, and make something
-                wonderfully yours.
+                Turn photos and little moments into a scrapbook
+                that feels like yours.
               </p>
 
               <div class="game-menu-buttons">
@@ -254,7 +248,6 @@
 
           <div class="game-window-bottom">
             <span>✿ create • decorate • remember</span>
-            <span>♡ cozy mode on</span>
           </div>
 
         </div>
@@ -293,14 +286,13 @@
           <article class="kawaii-feature-card">
 
             <span class="feature-level">
-              01 / COLLECT
+              Collect
             </span>
 
             <h3>Add your memories</h3>
 
             <p>
-              Upload your favorite photos and arrange
-              them however you like.
+              Add photos from your device and arrange them on the page.
             </p>
 
           </article>
@@ -308,14 +300,13 @@
           <article class="kawaii-feature-card">
 
             <span class="feature-level">
-              02 / DECORATE
+              Decorate
             </span>
 
             <h3>Make it adorable</h3>
 
             <p>
-              Add cute stickers, lovely text,
-              and colorful paper backgrounds.
+              Layer stickers and notes over pastel paper.
             </p>
 
           </article>
@@ -323,14 +314,13 @@
           <article class="kawaii-feature-card">
 
             <span class="feature-level">
-              03 / KEEP
+              Keep
             </span>
 
             <h3>Save your stories</h3>
 
             <p>
-              Build your own collection of scrapbooks
-              and revisit your favorite moments.
+              Reopen your scrapbooks here or export a page as a PNG.
             </p>
 
           </article>
@@ -478,28 +468,18 @@
 
         </div>
 
-        <div class="bookshelf-footer">
-          <span>✿ MY PRECIOUS MEMORIES ✿</span>
-        </div>
-
-    </div>
-
         <div class="library-empty" id="libraryEmpty">
 
-          <div class="empty-illustration">
+          <div class="empty-illustration" aria-hidden="true">
             <i data-lucide="book-heart"></i>
             <span>✿</span>
           </div>
 
-          <span class="empty-eyebrow">
-            A BLANK PAGE, A NEW BEGINNING
-          </span>
-
           <h2>Your story starts here.</h2>
 
           <p>
-            No scrapbooks yet! Create your first one
-            and start collecting the moments that matter.
+            Create your first scrapbook, then add a favourite photo,
+            a note, or a sticker.
           </p>
 
           <button
@@ -508,10 +488,21 @@
             type="button"
           >
             <i data-lucide="plus"></i>
-            Create My First Scrapbook
+            Create your first scrapbook
           </button>
 
         </div>
+
+        <div class="bookshelf-footer" aria-hidden="true">
+          <span>✿ MY PRECIOUS MEMORIES ✿</span>
+        </div>
+        </div>
+
+        <details class="library-storage-note">
+          <summary>Where your scrapbooks are saved</summary>
+          <p>Scrapbooks are saved in this browser. They don’t sync across browsers or devices. Clearing site data can remove them, and private browsing or blocked storage can prevent them from being kept.</p>
+          <p>Export PNG saves an image of the current page, including covered Secret Memory cards. A PNG can’t be reopened as an editable scrapbook.</p>
+        </details>
 
       </div>
 
@@ -540,8 +531,7 @@
       </button>
 
       <div class="reading-heading">
-        <span>♡ MY LITTLE MEMORIES ♡</span>
-        <h1 id="readingTitle">My Scrapbook</h1>
+        <h1 id="readingTitle" tabindex="-1">My Scrapbook</h1>
       </div>
 
       <button
@@ -594,9 +584,11 @@
     </div>
 
     <div class="reading-bottom">
-      <span id="readingPageIndicator">Page 1 of 1</span>
-      <p>Every little memory is worth keeping ♡</p>
+      <span id="readingPageIndicator" aria-live="polite" aria-atomic="true">Page 1 of 1</span>
+      <p id="readingMemoryHint" hidden>Scratch a card to uncover its memory, or choose Reveal Memory below.</p>
     </div>
+    <section id="readingMemories" class="reading-memories" aria-label="Secret memories on this page or spread" hidden></section>
+    <div id="memoryAnnouncement" class="memory-announcement" role="status"></div>
 
   </div>
 </section>
@@ -632,7 +624,7 @@
           <div class="editor-project-info">
 
             <span class="editor-project-label">
-              NOW EDITING
+              Now editing
             </span>
 
             <input
@@ -650,7 +642,7 @@
 
         <div class="editor-topbar-center">
 
-          <span class="save-status" id="saveStatus">
+          <span class="save-status" id="saveStatus" role="status">
             <i data-lucide="check-circle-2"></i>
             All changes saved
           </span>
@@ -701,13 +693,23 @@
             class="btn btn-primary btn-small"
             id="exportBtn"
             type="button"
+            title="Export the current page as a PNG image"
+            aria-describedby="exportHelp"
           >
             <i data-lucide="download"></i>
             Export PNG
           </button>
+          <span id="exportHelp" hidden>Saves an image of this page. It can’t be reopened as an editable scrapbook.</span>
 
         </div>
 
+      </div>
+
+      <div class="save-conflict-notice" id="saveConflictNotice" hidden>
+        <p id="saveConflictText"></p>
+        <button class="btn btn-outline" id="saveConflictCopyBtn" type="button" aria-describedby="saveConflictText">
+          Save as Copy
+        </button>
       </div>
 
       <!-- EDITOR WORKSPACE -->
@@ -772,6 +774,10 @@
               <i data-lucide="layers"></i>
               <span>Layers</span>
             </button>
+            <button class="tool-button mobile-memory-tool" id="mobileMemoryBtn" type="button">
+              <i data-lucide="heart"></i>
+              <span>Memory</span>
+            </button>
 
           </div>
 
@@ -815,7 +821,7 @@
           >
 
             <p class="panel-description">
-              Add your favorite memories to the page.
+              Choose photos to add to this page.
             </p>
 
             <label class="upload-area" for="photoUpload">
@@ -829,11 +835,11 @@
               id="photoUpload"
               accept="image/png,image/jpeg,image/webp"
               multiple
-              hidden
+              class="photo-upload-input"
             >
 
             <div class="panel-divider">
-              <span>PHOTO STYLES</span>
+              <span>Photo styles</span>
             </div>
 
             <div class="photo-style-grid">
@@ -879,11 +885,11 @@
           >
 
             <p class="panel-description">
-              Add a little note, quote, or special date.
+              Add a note or a date. Select existing text and choose Edit Text to change it.
             </p>
 
             <label class="field-label" for="textContent">
-              YOUR TEXT
+              Your text
             </label>
 
             <textarea
@@ -894,7 +900,7 @@
             ></textarea>
 
             <label class="field-label" for="fontSelect">
-              FONT STYLE
+              Font style
             </label>
 
             <select id="fontSelect" class="form-select">
@@ -907,7 +913,7 @@
             <!-- TEXT SIZE CONTROL -->
              <div class="text-size-control">
                 <label class="field-label" for="fontSizeSlider">
-                  TEXT SIZE
+                  Text size
                 </label>
               
               <div class="text-size-row">
@@ -943,7 +949,7 @@
             </div>
 
             <label class="field-label" for="textColor">
-              TEXT COLOR
+              Text colour
             </label>
 
             <input
@@ -974,89 +980,89 @@
           >
 
             <p class="panel-description">
-              Decorate your page with little happy things.
+              Choose a sticker to add it to the page.
             </p>
             
 <div class="sticker-grid" id="stickerGrid">
 
   <button class="sticker-option" type="button" data-sticker-image="bear.png" title="Teddy Bear">
-    <img src="assets/stickers/bear.png" alt="Teddy Bear">
+    <img data-src="assets/stickers/thumbnails/bear.webp" decoding="async" alt="Teddy Bear">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="blue_bow.png" title="Blue Bow">
-    <img src="assets/stickers/blue_bow.png" alt="Blue Bow">
+    <img data-src="assets/stickers/thumbnails/blue_bow.webp" decoding="async" alt="Blue Bow">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="blue_butterfly.png" title="Blue Butterfly">
-    <img src="assets/stickers/blue_butterfly.png" alt="Blue Butterfly">
+    <img data-src="assets/stickers/thumbnails/blue_butterfly.webp" decoding="async" alt="Blue Butterfly">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="blue_cherry.png" title="Blue Cherry">
-    <img src="assets/stickers/blue_cherry.png" alt="Blue Cherry">
+    <img data-src="assets/stickers/thumbnails/blue_cherry.webp" decoding="async" alt="Blue Cherry">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="bow.png" title="Pink Bow">
-    <img src="assets/stickers/bow.png" alt="Pink Bow">
+    <img data-src="assets/stickers/thumbnails/bow.webp" decoding="async" alt="Pink Bow">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="butterfly.png" title="Pink Butterfly">
-    <img src="assets/stickers/butterfly.png" alt="Pink Butterfly">
+    <img data-src="assets/stickers/thumbnails/butterfly.webp" decoding="async" alt="Pink Butterfly">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="cherry.png" title="Cherry">
-    <img src="assets/stickers/cherry.png" alt="Cherry">
+    <img data-src="assets/stickers/thumbnails/cherry.webp" decoding="async" alt="Cherry">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="flower.png" title="Pink Lily">
-    <img src="assets/stickers/flower.png" alt="Pink Lily">
+    <img data-src="assets/stickers/thumbnails/flower.webp" decoding="async" alt="Pink Lily">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="flowers.png" title="Tulip Bouquet">
-    <img src="assets/stickers/flowers.png" alt="Tulip Bouquet">
+    <img data-src="assets/stickers/thumbnails/flowers.webp" decoding="async" alt="Tulip Bouquet">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="headphone.png" title="Headphones">
-    <img src="assets/stickers/headphone.png" alt="Headphones">
+    <img data-src="assets/stickers/thumbnails/headphone.webp" decoding="async" alt="Headphones">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="lace.png" title="Blue Lace">
-    <img src="assets/stickers/lace.png" alt="Blue Lace">
+    <img data-src="assets/stickers/thumbnails/lace.webp" decoding="async" alt="Blue Lace">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="lace_pink.png" title="Pink Lace">
-    <img src="assets/stickers/lace_pink.png" alt="Pink Lace">
+    <img data-src="assets/stickers/thumbnails/lace_pink.webp" decoding="async" alt="Pink Lace">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="love.png" title="Blue Hearts">
-    <img src="assets/stickers/love.png" alt="Blue Hearts">
+    <img data-src="assets/stickers/thumbnails/love.webp" decoding="async" alt="Blue Hearts">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="moon.png" title="Moon">
-    <img src="assets/stickers/moon.png" alt="Moon">
+    <img data-src="assets/stickers/thumbnails/moon.webp" decoding="async" alt="Moon">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="music.png" title="Music">
-    <img src="assets/stickers/music.png" alt="Music">
+    <img data-src="assets/stickers/thumbnails/music.webp" decoding="async" alt="Music">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="rainbow.png" title="Blue Rainbow">
-    <img src="assets/stickers/rainbow.png" alt="Blue Rainbow">
+    <img data-src="assets/stickers/thumbnails/rainbow.webp" decoding="async" alt="Blue Rainbow">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="star.png" title="Star">
-    <img src="assets/stickers/star.png" alt="Star">
+    <img data-src="assets/stickers/thumbnails/star.webp" decoding="async" alt="Star">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="strawberry.png" title="Strawberry">
-    <img src="assets/stickers/strawberry.png" alt="Strawberry">
+    <img data-src="assets/stickers/thumbnails/strawberry.webp" decoding="async" alt="Strawberry">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="swan.png" title="Swans">
-    <img src="assets/stickers/swan.png" alt="Swans">
+    <img data-src="assets/stickers/thumbnails/swan.webp" decoding="async" alt="Swans">
   </button>
 
   <button class="sticker-option" type="button" data-sticker-image="white_flower.png" title="White Flower">
-    <img src="assets/stickers/white_flower.png" alt="White Flower">
+    <img data-src="assets/stickers/thumbnails/white_flower.webp" decoding="async" alt="White Flower">
   </button>
 
 </div>
@@ -1074,7 +1080,7 @@
           >
 
             <p class="panel-description">
-              Choose the perfect paper for your story.
+              Choose a paper colour for this page.
             </p>
 
             <div class="paper-grid">
@@ -1161,9 +1167,14 @@
           >
 
             <p class="panel-description">
-              Select and arrange items on your page.
+              Select a layer to move it forward, send it back, or delete it.
             </p>
 
+            <div class="mobile-layer-actions" id="mobileLayerActions" hidden>
+              <button class="btn btn-outline btn-small" id="mobileLayerForward" type="button">Bring forward</button>
+              <button class="btn btn-outline btn-small" id="mobileLayerBackward" type="button">Send back</button>
+              <button class="btn btn-outline btn-small" id="mobileLayerDelete" type="button">Delete item</button>
+            </div>
             <div class="layers-list" id="layersList">
 
               <p class="layers-empty">
@@ -1226,6 +1237,25 @@
 
           </div>
 
+          <div class="selected-item-controls" id="selectedItemControls" hidden>
+            <button class="btn btn-outline btn-small" id="editSelectedTextBtn" type="button" hidden>
+              Edit Text
+            </button>
+            <button class="btn btn-outline btn-small" id="editMemoryBtn" type="button" hidden>
+              Edit Memory
+            </button>
+            <details id="itemSizeDetails">
+              <summary>Resize item</summary>
+              <form id="itemSizeForm">
+                <label for="itemWidth">Width (px)</label>
+                <input class="form-input" id="itemWidth" type="number" step="any" required>
+                <label for="itemHeight">Height (px)</label>
+                <input class="form-input" id="itemHeight" type="number" step="any" required>
+                <button class="btn btn-outline btn-small" type="submit">Apply size</button>
+              </form>
+            </details>
+          </div>
+
           <div
             class="canvas-scroll-area"
             id="canvasScrollArea"
@@ -1251,16 +1281,11 @@
 
                   <span class="placeholder-flower">✿</span>
 
-                  <h2>Your little masterpiece.</h2>
+                  <h2>Make this page yours.</h2>
 
                   <p>
-                    Add photos, notes, and stickers
-                    to make this page yours.
+                    Choose Photos, Text, or Stickers to get started.
                   </p>
-
-                  <span class="placeholder-bottom">
-                    EVERY MEMORY TELLS A STORY ♡
-                  </span>
 
                 </div>
 
@@ -1281,7 +1306,7 @@
           >
 
             <span class="selection-label">
-              SELECTED ITEM
+              Selected item
             </span>
 
 
@@ -1289,8 +1314,8 @@
               class="icon-button"
               id="addMemoryBtn"
               type="button"
-              title="Add or edit secret memory"
-              aria-label="Add or edit secret memory"
+              title="Add Secret Memory"
+              aria-label="Add Secret Memory"
             >
               <i data-lucide="heart"></i>
             </button>
@@ -1486,12 +1511,11 @@
       </span>
 
       <h2 id="createModalTitle">
-        Let's make some <em>memories.</em>
+        Create a <em>scrapbook.</em>
       </h2>
 
       <p>
-        Every beautiful scrapbook starts with a name.
-        What will you call yours?
+        Give your scrapbook a name to start decorating.
       </p>
 
       <form id="createScrapbookForm">
@@ -1500,7 +1524,7 @@
           for="scrapbookName"
           class="field-label"
         >
-          SCRAPBOOK NAME
+          Scrapbook name
         </label>
 
         <input
@@ -1516,7 +1540,7 @@
           for="scrapbookDescription"
           class="field-label"
         >
-          DESCRIPTION (OPTIONAL)
+          Description (optional)
         </label>
 
         <textarea
@@ -1564,7 +1588,7 @@
       </div>
 
       <h2 id="confirmModalTitle">
-        Are you sure?
+        Delete this scrapbook?
       </h2>
 
       <p id="confirmModalMessage">
@@ -1595,6 +1619,37 @@
 
   </div>
 
+  <div class="modal-overlay" id="memoryModal" hidden>
+    <div class="modal-card memory-dialog" role="dialog" aria-modal="true" aria-labelledby="memoryDialogTitle">
+      <h2 id="memoryDialogTitle">Add Secret Memory</h2>
+      <form id="memoryForm" novalidate>
+        <label class="field-label" for="memoryTitle">Title (optional)</label>
+        <input class="form-input" id="memoryTitle" maxlength="40" aria-describedby="memoryTitleCount memoryError">
+        <small id="memoryTitleCount"></small>
+
+        <label class="field-label" for="memoryMessage">Hidden message</label>
+        <textarea class="form-textarea" id="memoryMessage" rows="4" maxlength="240" required aria-describedby="memoryMessageCount memoryError"></textarea>
+        <small id="memoryMessageCount"></small>
+        <p id="memoryError" role="alert" hidden></p>
+
+        <label class="field-label" for="memoryColor">Scratch-card colour</label>
+        <select class="form-select" id="memoryColor">
+          <option value="pink">Pastel pink</option>
+          <option value="lavender">Lavender</option>
+          <option value="mint">Mint</option>
+          <option value="peach">Peach</option>
+          <option value="blue">Baby blue</option>
+        </select>
+        <div id="memoryPreview" class="memory-cover memory-preview" aria-hidden="true"></div>
+
+        <div class="memory-dialog-actions">
+          <button class="btn btn-outline" id="memoryCancelBtn" type="button">Cancel</button>
+          <button class="btn btn-primary" id="memorySubmitBtn" type="submit">Add Memory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==========================================
        TOAST NOTIFICATION
        ========================================== -->
@@ -1619,7 +1674,7 @@
 
     <article class="scrapbook-card">
 
-      <div class="scrapbook-card-cover">
+        <div class="scrapbook-card-cover" aria-hidden="true">
 
         <div class="cover-decoration">
           <span class="cover-flower">✿</span>

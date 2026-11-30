@@ -1,9 +1,4 @@
 
-/* ==================================================
-   SCRAPBOOK STUDIO
-   Vintage Pastel Editorial Theme
-   ================================================== */
-
 /* =========================
    1. DESIGN TOKENS
    ========================= */
@@ -1254,6 +1249,141 @@ body:has(.editor-view:not([hidden])) .editor-view {
   text-align: center;
 }
 
+.selected-item-controls {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  background: #fff9fd;
+  color: var(--pixel-dark);
+}
+
+.selected-item-controls summary {
+  cursor: pointer;
+}
+
+#memoryModal .memory-dialog {
+  max-height: 92vh;
+  overflow: auto;
+  border: 3px solid var(--pixel-dark);
+  border-radius: 0;
+  background: #fff9fd;
+  color: var(--pastel-action-ink);
+  box-shadow: 6px 6px 0 var(--pixel-shadow);
+  padding: clamp(16px, 4vw, 30px);
+}
+
+#memoryModal h2 {
+  margin: 0 0 12px;
+  font: 700 clamp(24px, 5vw, 32px)/1.15 var(--font-pixel);
+}
+.memory-dialog small { display: block; margin: 5px 0 10px; }
+.memory-dialog .field-label { color: inherit; }
+#memoryModal :is(.form-input, .form-textarea, .form-select, .btn) {
+  border: 2px solid var(--pixel-dark);
+  border-radius: 0;
+}
+#memoryModal .btn { box-shadow: 3px 3px 0 var(--pixel-shadow); }
+.memory-dialog :is(input, textarea, select, button):focus-visible {
+  outline-color: var(--pastel-focus);
+}
+.memory-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+#memoryModal .btn-primary { background: var(--rosewood-dark); }
+#memoryModal .btn-primary:hover { background: var(--pastel-focus); }
+#memoryError { color: #8b254c; }
+
+.memory-cover,
+.memory-paper {
+  display: grid;
+  place-content: center;
+  gap: 3px;
+  text-align: center;
+  overflow: hidden;
+  padding: 6px;
+  border: 2px solid var(--pixel-dark);
+  color: var(--pastel-action-ink);
+  font-family: var(--font-pixel);
+  overflow-wrap: anywhere;
+}
+.memory-cover { background: var(--memory-color); }
+.memory-preview { margin-top: 10px; }
+.item-memory { box-shadow: 3px 3px 0 var(--pixel-dark); }
+.item-memory > :is(.memory-cover, .memory-paper, .memory-scratch) {
+  position: absolute;
+  inset: 0;
+}
+.memory-paper {
+  display: block;
+  background: #fff9fd;
+  white-space: pre-wrap;
+  font-size: 17px;
+}
+.memory-scratch {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+.memory-paper.is-revealed { animation: memory-reveal 180ms ease-out; }
+@keyframes memory-reveal {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memory-paper.is-revealed { animation: none; }
+}
+.reading-memories {
+  display: grid;
+  gap: 8px;
+  max-width: min(100%, 36rem);
+  margin: 12px auto;
+}
+.reading-memory {
+  padding: 8px 12px;
+  background: #fff9fd;
+  border: 2px solid var(--pixel-dark);
+  color: var(--pastel-action-ink);
+  overflow-wrap: anywhere;
+}
+.reading-memory p { margin: 8px 0 0; white-space: pre-wrap; }
+.reading-memory button { min-height: 44px; }
+#readingView .reading-memory button:focus-visible {
+  outline-color: var(--pastel-focus);
+}
+.memory-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.selected-item-controls summary:focus-visible {
+  outline: 3px dashed var(--pastel-focus);
+  outline-offset: 3px;
+}
+
+#itemSizeForm {
+  display: grid;
+  grid-template-columns: auto minmax(0, 7rem);
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 8px;
+}
+
+#itemSizeForm .btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
 .canvas-scroll-area {
   display: flex;
   align-items: flex-start;
@@ -2308,6 +2438,10 @@ body:has(.editor-view:not([hidden])) .editor-view {
   --ink: #654e62;
   --ink-soft: #8f7288;
   --muted: #a68d9f;
+  --pastel-text-secondary: #70566c;
+  --pastel-text-accent: #934d75;
+  --pastel-action-ink: #3c244d;
+  --pastel-focus: #754267;
   --kawaii-shadow: 0 8px 0 #e9b5c9,
                    0 16px 28px rgba(150, 88, 119, .12);
 }
@@ -2331,11 +2465,17 @@ body {
 }
 
 .brand {
-  color: #aa6685;
+  color: var(--pastel-text-accent);
   font-weight: 800;
 }
 
+.site-header .brand-accent,
+.site-footer .brand-accent {
+  color: var(--pastel-text-accent);
+}
+
 .nav-link {
+  color: var(--pastel-text-secondary);
   border-radius: 999px;
   transition: background .2s, transform .2s;
 }
@@ -2343,7 +2483,29 @@ body {
 .nav-link:hover,
 .nav-link.active {
   background: #ffe2ed;
-  color: #a65c7f;
+  color: var(--pastel-text-accent);
+}
+
+.nav-link.active::after {
+  background: var(--pastel-text-accent);
+}
+
+.site-header .nav-create-btn {
+  background-color: var(--rosewood-dark);
+}
+
+.site-header .nav-create-btn:hover,
+.site-header .nav-create-btn:active {
+  background-color: var(--pastel-focus);
+}
+
+.site-header :is(a, button):focus-visible {
+  outline-color: var(--pastel-focus);
+}
+
+.site-footer .footer-brand p,
+.site-footer .footer-right {
+  color: var(--pastel-text-secondary);
 }
 
 button {
@@ -3023,7 +3185,7 @@ button:not(:disabled):active {
 
 .kawaii-home .game-menu-note {
   margin-top: 32px;
-  color: #b18fa6;
+  color: var(--pastel-text-secondary);
   font-size: 12px;
 }
 
@@ -3211,14 +3373,14 @@ button:not(:disabled):active {
 
 .kawaii-home .game-window-bottom {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
   padding: 15px 28px;
   background: #fce5ef;
   border-top: 2px solid #f4d0e1;
-  color: #a57695;
+  color: var(--pastel-text-secondary);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--type-compact);
 }
 
 /* How to play */
@@ -3239,7 +3401,7 @@ button:not(:disabled):active {
 .kawaii-home .kawaii-section-tag {
   display: inline-block;
   margin-bottom: 14px;
-  color: #ca85a9;
+  color: var(--pastel-text-accent);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
@@ -3257,7 +3419,7 @@ button:not(:disabled):active {
 
 .kawaii-home .kawaii-section-heading p,
 .kawaii-home .kawaii-end-card p {
-  color: #987f91;
+  color: var(--pastel-text-secondary);
 }
 
 .kawaii-home .kawaii-feature-grid {
@@ -3306,9 +3468,9 @@ button:not(:disabled):active {
 .kawaii-home .feature-level {
   display: block;
   margin-bottom: 12px;
-  color: #ac7897;
-  font-family: var(--font-mono);
-  font-size: 10px;
+  color: var(--pastel-text-accent);
+  font-family: var(--font-body);
+  font-size: var(--type-label);
   font-weight: 700;
 }
 
@@ -3322,7 +3484,7 @@ button:not(:disabled):active {
 
 .kawaii-home .kawaii-feature-card p {
   margin: 0;
-  color: #91788b;
+  color: var(--pastel-text-secondary);
   font-size: 13px;
   line-height: 1.8;
 }
@@ -3508,13 +3670,6 @@ button:not(:disabled):active {
   text-align: center;
 }
 
-.reading-heading span {
-  color: #c58aa7;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
 .reading-heading h1 {
   margin: 8px 0 0;
   color: #8f5d79;
@@ -3693,15 +3848,6 @@ button:not(:disabled):active {
   user-select: none;
   pointer-events: none;
 }
-
-.canvas-item.item-sticker img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-}
-
 
 /* ==========================================
    FLIPBOOK PREVIEW — PAGE CONTENT
@@ -4340,11 +4486,12 @@ button:not(:disabled):active {
 }
 
 .kawaii-home .game-window-label {
-  color: var(--pixel-dark);
+  color: #503b65;
   font-family: var(--font-retro);
-  font-size: 9px;
+  font-size: var(--type-compact);
   line-height: 1.8;
   letter-spacing: 0;
+  text-align: center;
 }
 
 .kawaii-home .game-window-star {
@@ -4404,11 +4551,11 @@ button:not(:disabled):active {
 }
 
 .kawaii-home #heroTitle span {
-  color: #d68bbd;
+  color: var(--pastel-text-accent);
 }
 
 .kawaii-home .game-eyebrow {
-  color: #bb79aa;
+  color: var(--pastel-text-accent);
   font-family: var(--font-pixel);
   font-size: 22px;
 }
@@ -4441,7 +4588,7 @@ button:not(:disabled):active {
 
 .kawaii-home .game-btn-primary {
   background: #d6a1dc;
-  color: #fff;
+  color: var(--pastel-action-ink);
   box-shadow: 5px 5px 0 var(--pixel-shadow);
 }
 
@@ -4543,10 +4690,6 @@ button:not(:disabled):active {
 /* 10. Small-screen adjustments */
 
 @media (max-width: 600px) {
-  .kawaii-home .game-window-label {
-    font-size: 7px;
-  }
-
   .kawaii-home #heroTitle {
     font-size: clamp(42px, 11vw, 62px);
   }
@@ -4619,7 +4762,7 @@ button:not(:disabled):active {
 
 .kawaii-home #heroTitle span {
   display: block;
-  color: #d68bbd;
+  color: var(--pastel-text-accent);
 }
 
 /* Description */
@@ -4736,7 +4879,7 @@ button:not(:disabled):active {
 
 .kawaii-home #heroTitle span {
   display: block;
-  color: #d68bbd;
+  color: var(--pastel-text-accent);
 }
 
 /* Description */
@@ -6042,6 +6185,11 @@ body {
   outline-offset: 4px;
 }
 
+#readingTitle:focus-visible {
+  outline: 3px dashed var(--pastel-focus);
+  outline-offset: 2px;
+}
+
 #readingView button:active:not(:disabled) {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 #c8a9d8;
@@ -6337,6 +6485,10 @@ body {
 #readingView button:focus-visible {
   outline: 3px dashed #a77cb9;
   outline-offset: 4px;
+}
+
+.kawaii-home button:focus-visible {
+  outline-color: var(--pastel-focus);
 }
 
 /* Pixel-style button interaction */
@@ -6656,13 +6808,13 @@ body {
 /* Cancel button */
 #confirmModal #confirmCancelBtn {
   background: #e9dcf5;
-  color: #66517c;
+  color: var(--pastel-action-ink);
 }
 
 /* Delete button */
 #confirmModal #confirmDeleteBtn {
   background: #f5b4c4;
-  color: #66517c;
+  color: var(--pastel-action-ink);
 }
 
 /* Hover effects */
@@ -6676,13 +6828,12 @@ body {
 
 /* Pixel button press effect */
 #confirmModal .modal-actions .btn:active {
-  transform: translate(3px, 3px);
   box-shadow: 1px 1px 0 #66517c;
 }
 
 /* Keyboard accessibility */
 #confirmModal button:focus-visible {
-  outline: 3px dashed #a77cb9;
+  outline: 3px dashed var(--pastel-focus);
   outline-offset: 5px;
 }
 
@@ -6786,11 +6937,6 @@ body {
     box-shadow 0.15s ease;
 }
 
-#libraryView .card-open-btn:active:not(:disabled),
-#libraryView .card-delete-btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
-}
-
 /* Keyboard navigation */
 #libraryView .scrapbook-card button:focus-visible {
   outline: 3px dashed #a77cb9;
@@ -6885,7 +7031,6 @@ body {
 }
 
 #libraryView #emptyCreateBtn:active {
-  transform: translate(3px, 3px);
   box-shadow: 1px 1px 0 #66517c;
 }
 
@@ -7023,4 +7168,713 @@ body {
   color: #987da6;
   font-family: "Pixelify Sans", sans-serif;
   font-size: 12px;
+}
+
+#editorView .mobile-memory-tool,
+#editorView .mobile-layer-actions {
+  display: none;
+}
+
+@media (max-width: 768px), (max-width: 900px) and (max-height: 500px) {
+  body:has(#editorView:not([hidden])) #editorView {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  #editorView .editor-workspace {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  #editorView .canvas-workspace {
+    order: -2;
+    min-height: 0;
+  }
+
+  #editorView .canvas-workspace::before,
+  #editorView .workspace-label,
+  #editorView .sidebar-heading,
+  #editorView .sidebar-footer,
+  #editorView .selection-label {
+    display: none;
+  }
+
+  #editorView .editor-sidebar {
+    width: 100%;
+    border: 0;
+    border-top: 3px solid var(--pixel-dark);
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+
+  #editorView .tool-buttons {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    padding: 4px;
+  }
+
+  #editorView .tool-button {
+    min-width: 0;
+    min-height: 48px;
+    padding: 4px 1px;
+    font-size: clamp(10px, 3vw, 14px);
+    gap: 3px;
+  }
+
+  #editorView .mobile-memory-tool {
+    display: flex;
+  }
+
+  #editorView .editor-options {
+    order: -1;
+    position: static;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    max-height: min(300px, 40dvh);
+    padding: 8px 12px 14px;
+    overflow: auto;
+    border: 0;
+    border-top: 3px solid var(--pixel-dark);
+    box-shadow: none;
+  }
+
+  #editorView .options-header {
+    position: sticky;
+    top: -8px;
+    z-index: 1;
+    background: #fff9fd;
+  }
+
+  #editorView .canvas-toolbar {
+    min-height: 0;
+    padding: 4px 12px;
+  }
+
+  #editorView :is(.icon-button, .layer-item, .sticker-option, .paper-option) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  #editorView .canvas-scroll-area {
+    flex: none;
+    height: clamp(220px, calc(100dvh - 365px), 580px);
+    padding: 8px;
+    overscroll-behavior: auto;
+  }
+
+  #editorView .selection-toolbar:not([hidden]) {
+    position: static;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: none;
+    padding: 4px;
+  }
+
+  #editorView .mobile-layer-actions:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  #editorView .layer-item {
+    overflow-wrap: anywhere;
+  }
+
+  #editorView :is(.mobile-layer-actions, .page-actions, .editor-topbar) .btn {
+    min-height: 44px;
+  }
+
+  #editorView .editor-bottom-bar {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  #editorView :is(input:not([type="range"]), textarea, select) {
+    font-size: 16px;
+  }
+
+  #scrapbookCanvas {
+    touch-action: auto;
+  }
+}
+
+@media (max-width: 430px) and (max-height: 650px) {
+  #editorView .editor-topbar-right {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+  }
+
+  #editorView :is(#saveProjectBtn, #previewBookBtn, #exportBtn) {
+    grid-column: span 2;
+  }
+
+  #editorView .canvas-scroll-area {
+    height: max(220px, 64dvh);
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) and (max-height: 500px) {
+  #editorView .editor-topbar-right {
+    flex-wrap: nowrap;
+  }
+
+  #editorView .canvas-scroll-area {
+    height: max(170px, 70dvh);
+  }
+
+  #readingView .reading-book.reading-book-open {
+    width: min(100%, 590px);
+  }
+}
+
+@media (any-pointer: coarse) {
+  #scrapbookCanvas .selected :is(.resize-handle, .rotate-handle)::before {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: var(--canvas-handle-target, 60px);
+    height: var(--canvas-handle-target, 60px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 600px) {
+  #readingView .reading-book-area {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(44px, 1fr));
+    justify-items: center;
+    gap: 8px;
+  }
+
+  #readingView .reading-book.reading-book-open {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: min(100%, 410px);
+    min-width: 0;
+  }
+
+  #readingView .reading-right-frame,
+  #readingView .reading-book-spine {
+    display: none;
+  }
+
+  #readingView .reading-left-frame {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  #readingView .reading-book-area .reading-arrow {
+    position: static;
+    width: 44px;
+    height: 44px;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px), (max-height: 500px) {
+  .modal-overlay {
+    top: var(--dialog-viewport-top, 0px);
+    bottom: auto;
+    height: var(--dialog-viewport-height, 100dvh);
+    padding: 10px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+  }
+
+  .modal-overlay .modal-card {
+    max-height: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .modal-overlay :is(input, textarea, select) {
+    font-size: 16px;
+  }
+}
+
+/* Interface typography. Scrapbook artwork keeps its own type styles. */
+:root {
+  --type-display: clamp(2.5rem, 6vw, 5.125rem);
+  --type-section: clamp(1.625rem, 4vw, 2.375rem);
+  --type-body: 1rem;
+  --type-control: .875rem;
+  --type-label: .8125rem;
+  --type-compact: .75rem;
+  --type-medium: 600;
+  --type-bold: 700;
+  --type-leading: 1.55;
+  --type-tight: 1.3;
+}
+
+.kawaii-home #heroTitle {
+  font-size: var(--type-display);
+  overflow-wrap: anywhere;
+}
+
+.kawaii-home :is(.kawaii-section-heading, .kawaii-end-card) h2,
+#libraryView .page-title,
+#readingTitle,
+.modal-overlay .modal-card h2 {
+  font-size: var(--type-section);
+  overflow-wrap: anywhere;
+}
+
+.kawaii-home .game-description,
+.kawaii-home .kawaii-feature-card p,
+.kawaii-home :is(.kawaii-section-heading, .kawaii-end-card) p,
+#libraryView :is(.page-subtitle, .library-empty p),
+#editorView :is(.panel-description, .layers-empty),
+#readingView :is(.reading-bottom p, .reading-memory p),
+.modal-overlay .modal-card > p {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--type-leading);
+  color: var(--pastel-text-secondary);
+  letter-spacing: normal;
+}
+
+.site-header :is(.nav-link, .btn),
+.kawaii-home .game-btn,
+#libraryView :is(.btn, .sort-control, .sort-control select, .library-count),
+#editorView :is(.btn, .photo-style, .layer-item, .zoom-label, #pageIndicator, .selected-item-controls),
+#readingView :is(.btn, #readingPageIndicator),
+.modal-overlay .modal-card .btn {
+  font-family: var(--font-body);
+  font-size: var(--type-control);
+  font-weight: var(--type-medium);
+  line-height: var(--type-tight);
+  letter-spacing: normal;
+}
+
+#editorView .tool-button {
+  font-family: var(--font-body);
+  font-size: var(--type-control);
+  font-weight: var(--type-medium);
+  letter-spacing: normal;
+}
+
+#editorView :is(.editor-project-label, .save-status, .panel-divider span, .text-size-hints, .text-size-number span, .upload-area span),
+#editorView .field-label,
+#libraryView :is(.card-date, .card-page-count),
+.site-footer :is(.footer-brand p, .footer-right),
+.modal-overlay .modal-card .field-label,
+#memoryModal :is(small, #memoryError),
+#toast {
+  font-family: var(--font-body);
+  font-size: var(--type-label);
+  line-height: var(--type-leading);
+  letter-spacing: normal;
+  color: var(--pastel-text-secondary);
+}
+
+#editorView .save-status { color: #426a4e; }
+#memoryModal #memoryError { color: #8b254c; }
+#editorView .upload-area strong {
+  font: var(--type-bold) var(--type-control)/var(--type-tight) var(--font-body);
+}
+
+#editorView :is(.form-input, .form-textarea, .form-select),
+.modal-overlay .modal-card :is(.form-input, .form-textarea, .form-select) {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--type-tight);
+}
+
+/* The selected face in the font picker is supplied by its preview styles. */
+#editorView #fontSelect { font-size: var(--type-body); }
+
+#editorView :is(.form-input, .form-textarea)::placeholder,
+.modal-overlay .modal-card :is(.form-input, .form-textarea)::placeholder {
+  color: var(--pastel-text-secondary);
+  opacity: 1;
+}
+
+#editorView #fontSizeInput {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+}
+
+#editorView #fontSizeInput:focus-visible {
+  outline: 2px solid var(--pastel-focus);
+  outline-offset: 2px;
+}
+
+#editorView :is(#exportBtn, #addPageBtn) {
+  color: var(--pastel-action-ink);
+}
+
+.kawaii-home .game-btn,
+#readingView .reading-memory .btn {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#libraryView :is(.card-title, .cover-title),
+#readingTitle {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px), (max-width: 900px) and (max-height: 500px) {
+  #editorView .tool-button {
+    font-size: var(--type-compact);
+  }
+}
+
+@media (max-width: 420px) {
+  #editorView .tool-button span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Spacing for the interface around each scrapbook. */
+:root {
+  --space-xs: .25rem;
+  --space-sm: .5rem;
+  --space-compact: .75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-section: 3rem;
+  --space-major: 4rem;
+}
+
+.site-header .navbar { gap: var(--space-md); }
+.site-header .nav-links { gap: clamp(.5rem, 2.8vw, 2rem); }
+.footer-layout { gap: var(--space-lg); }
+.site-footer { padding-block: var(--space-xl); }
+.site-footer .footer-brand p { margin-top: var(--space-sm); }
+
+.kawaii-home .kawaii-game-hero {
+  padding-block: clamp(1.5rem, 4vw, 3rem) var(--space-section);
+}
+.kawaii-home .game-menu-content {
+  gap: var(--space-xl);
+  padding: var(--space-xl) clamp(1rem, 4vw, 3rem);
+}
+.kawaii-home .game-status { margin-bottom: var(--space-sm); }
+.kawaii-home .game-eyebrow { margin-block: var(--space-sm); }
+.kawaii-home #heroTitle { margin-bottom: var(--space-md); }
+.kawaii-home .game-description {
+  max-width: 40ch;
+  margin-bottom: var(--space-lg);
+}
+.kawaii-home .game-menu-buttons { gap: var(--space-compact); }
+.kawaii-home .kawaii-features {
+  padding: var(--space-major) var(--space-lg);
+}
+.kawaii-home .kawaii-section-heading { margin-bottom: var(--space-xl); }
+.kawaii-home .kawaii-feature-grid { gap: var(--space-lg); }
+.kawaii-home .kawaii-feature-card { padding: var(--space-lg); }
+.kawaii-home .kawaii-feature-action { margin-top: var(--space-xl); }
+.kawaii-home .kawaii-end-section {
+  padding: var(--space-xl) var(--space-lg) var(--space-major);
+}
+.kawaii-home .kawaii-end-card { padding: var(--space-section) var(--space-lg); }
+
+#libraryView .library-topline {
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+#libraryView .library-toolbar {
+  gap: var(--space-compact);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-compact) var(--space-md);
+}
+#libraryView .sort-control { gap: var(--space-sm); }
+#libraryView .bookshelf-heading,
+#libraryView .bookshelf-footer {
+  padding: var(--space-compact) clamp(1rem, 3vw, 1.5rem);
+}
+#libraryView .bookshelf-heading :is(h2, p) { margin: 0; }
+#libraryView .bookshelf-heading p { margin-top: var(--space-xs); }
+#libraryView #scrapbookGrid {
+  gap: clamp(1rem, 2.5vw, 2rem);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+#libraryView .scrapbook-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-compact);
+}
+#libraryView .scrapbook-card-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-sm) var(--space-compact);
+  margin-top: auto;
+  padding: var(--space-compact) 0 var(--space-xs);
+}
+#libraryView .card-info-main { flex: 1 1 8rem; }
+#libraryView .card-title { margin: 0 0 var(--space-xs); }
+#libraryView .card-actions { gap: var(--space-sm); }
+#libraryView .card-actions button {
+  width: 44px;
+  height: 44px;
+}
+
+#editorView .editor-topbar-right,
+#editorView .canvas-toolbar-right,
+#editorView :is(.page-actions, .page-navigation) {
+  gap: var(--space-sm);
+}
+#editorView .options-header {
+  gap: var(--space-compact);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+#editorView .panel-description { margin: 0 0 var(--space-md); }
+#editorView .tool-panel .field-label,
+.modal-overlay .modal-card .field-label { margin-bottom: var(--space-xs); }
+#editorView .panel-divider { margin-block: var(--space-md) var(--space-compact); }
+#editorView .text-size-control {
+  margin-block: var(--space-md);
+  padding: var(--space-compact);
+  box-shadow: none;
+}
+#editorView .layers-list { gap: var(--space-sm); }
+#editorView .layer-item {
+  min-height: 44px;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-compact);
+}
+#editorView .layer-label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#editorView .layer-drag-handle { flex: none; }
+
+:is(#createModal, #confirmModal, #memoryModal) .modal-card {
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.modal-overlay .modal-card h2 { margin-bottom: var(--space-sm); }
+:is(#createModal, #confirmModal) .modal-card > p {
+  margin: 0 0 var(--space-md);
+}
+:is(#createModal, #memoryModal) .modal-card form { margin-top: var(--space-md); }
+#createModal #createModalTitle { padding-inline-end: var(--space-md); }
+#createModal .modal-close { width: 44px; height: 44px; }
+#createModal .btn-primary { margin-top: var(--space-md); }
+#confirmModal .modal-actions,
+#memoryModal .memory-dialog-actions {
+  gap: var(--space-compact);
+  margin-top: var(--space-lg);
+}
+#memoryModal small { margin: var(--space-xs) 0 var(--space-compact); }
+#memoryModal .memory-preview { margin-top: var(--space-md); }
+#memoryModal #memoryError { margin-block: var(--space-sm); }
+
+#readingView .reading-topbar { margin-bottom: var(--space-lg); }
+#readingView .reading-book-area { gap: var(--space-compact); }
+#readingView .reading-bottom {
+  margin-top: var(--space-md);
+  padding: var(--space-compact);
+}
+#readingView .reading-bottom p { margin: var(--space-sm) 0 0; }
+#readingView .reading-memories {
+  gap: var(--space-sm);
+  margin-block: var(--space-md) 0;
+}
+#readingView .reading-memory { padding: var(--space-compact); }
+
+/* Motion follows interaction state and keeps the page turn as the focal effect. */
+:root {
+  --motion-press: 100ms;
+  --motion-fast: 150ms;
+  --motion-standard: 200ms;
+  --motion-single-turn: 210ms;
+  --motion-spread-turn: 550ms;
+  --motion-out: cubic-bezier(.2, .75, .25, 1);
+  --motion-turn: cubic-bezier(.45, .05, .25, 1);
+}
+
+.kawaii-home .game-menu-window,
+.kawaii-home .decor,
+.kawaii-home .game-art-sparkle,
+.kawaii-home .pixel-scrapbook-art,
+.home-view::before,
+.home-view::after,
+#libraryView .scrapbook-card {
+  animation: none;
+}
+
+:is(.site-header, #homeView, #libraryView, #editorView, #readingView, .modal-overlay) button:not(:disabled) {
+  transition: translate var(--motion-press) var(--motion-out),
+    background-color var(--motion-fast) var(--motion-out),
+    border-color var(--motion-fast) var(--motion-out);
+}
+
+:is(.site-header, #homeView, #libraryView, #editorView, #readingView, .modal-overlay) button:not(:disabled):is(:hover, :active) {
+  transform: none;
+}
+
+:is(.site-header, #homeView, #libraryView, #editorView, #readingView, .modal-overlay) button:not(:disabled):active {
+  translate: 0 2px;
+}
+
+:is(.site-header, #homeView, #libraryView, #editorView, #readingView, .modal-overlay) button:disabled {
+  transition: none;
+}
+
+#libraryView .scrapbook-card {
+  transition: transform var(--motion-fast) var(--motion-out),
+    border-color var(--motion-fast) var(--motion-out);
+}
+#libraryView .scrapbook-card:has(:focus-visible) { border-color: var(--pastel-focus); }
+@media (hover: hover) and (pointer: fine) {
+  #libraryView .scrapbook-card:hover {
+    transform: translateY(-3px);
+    filter: none;
+    box-shadow: 5px 5px 0 #c8a9d8;
+  }
+}
+
+#editorView :is(.sticker-option, .layer-item):not(:disabled):active {
+  background-color: #f7cce7;
+}
+#editorView .layer-item:not(:disabled):active { translate: none; }
+
+@keyframes interface-appear {
+  from { opacity: .7; }
+  to { opacity: 1; }
+}
+
+#editorView .tool-panel.active:not([hidden]) {
+  animation: interface-appear var(--motion-fast) var(--motion-out);
+}
+
+.modal-overlay {
+  animation: none;
+  opacity: 1;
+  transition: opacity var(--motion-fast) var(--motion-out);
+  transition: opacity var(--motion-fast) var(--motion-out), display var(--motion-fast) allow-discrete;
+}
+.modal-overlay[hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+.modal-overlay .modal-card { animation: none; }
+@starting-style {
+  .modal-overlay:not([hidden]) { opacity: 0; }
+}
+
+#editorView .save-status[data-state="saved"] { color: #426a4e; }
+#editorView .save-status[data-state="error"] { color: #8b254c; }
+#editorView .save-status[data-state="saving"] { color: var(--pastel-text-secondary); }
+
+.save-conflict-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: .75rem 1rem;
+  border-block-end: 1px solid #8b254c;
+  background: #fff0f5;
+  color: #8b254c;
+  font-size: 1rem;
+}
+
+.save-conflict-notice p {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.save-conflict-notice button {
+  min-height: 44px;
+}
+
+.reading-flip-sheet { will-change: auto; }
+.memory-paper.is-revealed {
+  animation: memory-reveal var(--motion-standard) var(--motion-out);
+}
+.toast {
+  transform: translateY(4px);
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-out);
+}
+
+.library-storage-note {
+  max-width: 70ch;
+  margin-block: var(--space-lg) var(--space-sm);
+  font: var(--type-label)/var(--type-leading) var(--font-body);
+  color: var(--pastel-text-secondary);
+}
+.library-storage-note summary {
+  min-height: 44px;
+  padding-block: var(--space-compact);
+  color: var(--pastel-action-ink);
+  font-weight: var(--type-medium);
+  cursor: pointer;
+}
+.library-storage-note summary:focus-visible,
+#editorView .upload-area:has(+ .photo-upload-input:focus-visible) {
+  outline: 3px dashed var(--pastel-focus);
+  outline-offset: 3px;
+}
+.library-storage-note p { margin: 0 0 var(--space-sm); }
+
+#libraryView #emptyCreateBtn {
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.photo-upload-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#readingView #readingPageIndicator { color: var(--pastel-action-ink); }
+#readingView #readingMemoryHint {
+  max-width: 55ch;
+  margin-inline: auto;
+}
+
+@media (max-width: 1050px) {
+  #editorView .editor-topbar:has(.save-status[data-state="error"]) .editor-topbar-center {
+    display: flex;
+    flex: 1 1 100%;
+    order: 1;
+  }
+  #editorView .save-status[data-state="error"] { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #editorView .tool-panel.active:not([hidden]),
+  .memory-paper.is-revealed {
+    animation: none;
+  }
+  #libraryView .scrapbook-card:hover,
+  .toast { transform: none; }
+  :is(.site-header, #homeView, #libraryView, #editorView, #readingView, .modal-overlay) button:not(:disabled):active {
+    translate: none;
+  }
+  .modal-overlay { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .kawaii-home .game-menu-content {
+    gap: var(--space-md);
+    min-height: 0;
+    padding: var(--space-lg) var(--space-md);
+  }
+  .kawaii-home .game-menu-art { min-height: 0; }
+  .kawaii-home .kawaii-features { padding-block: var(--space-section); }
+  .kawaii-home .kawaii-end-card { padding: var(--space-xl) var(--space-md); }
+}
+
+@media (max-width: 768px), (max-width: 900px) and (max-height: 500px) {
+  #editorView .editor-topbar { gap: var(--space-sm); }
+  #editorView .editor-topbar-right { gap: var(--space-xs); }
+  #editorView .tool-buttons { padding: var(--space-xs); }
+  #editorView .editor-options { padding-inline: var(--space-compact); }
+  #editorView .mobile-layer-actions {
+    gap: var(--space-sm);
+    margin-bottom: var(--space-compact);
+  }
 }
